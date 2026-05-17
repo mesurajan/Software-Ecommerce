@@ -6,52 +6,61 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-primary: #0A174E;
-  --color-secondary: #fb2e86;
-  --color-tertiary: #08d15f;
-  --color-background: #0A174E;
-  --color-background-secondary: #f1f0ff;
-  --color-text: #F5D042;
-  --color-backgroundlite: #E6DFEE;
-  --color-mainbackground: #0A174E;
+  --color-primary: #234038;
+  --color-secondary: #b47b39;
+  --color-tertiary: #7d5a43;
+  --color-background: #f7f1e8;
+  --color-background-secondary: #efe5d7;
+  --color-text: #1f2a24;
+  --color-backgroundlite: #f4ecdf;
+  --color-mainbackground: #1f312b;
 }
 
 @layer components {
   .primary-btn {
-      @apply bg-primary py-[10px] px-[30px] rounded-[2px] text-white font-[700] text-[12px] leading-[100%]  transition-all duration-300 ease-in-out cursor-pointer;
+      @apply bg-primary py-[10px] px-[30px] rounded-xl text-white font-[700] text-[12px] leading-[100%] transition-all duration-300 ease-in-out cursor-pointer shadow-md;
   }
   .primary-btn:hover {
-      @apply bg-primary shadow-lg scale-105 brightness-110;
+      @apply bg-primary shadow-xl -translate-y-0.5 brightness-110;
   }
   .primary-btn:active {
-    @apply scale-95 shadow-md;
+    @apply translate-y-0 scale-[0.99] shadow-md;
   }
   .secondary-btn {
-    @apply bg-secondary py-[10px] px-[40px] rounded-[2px] text-white transition-all duration-300 ease-in-out cursor-pointer;
+    @apply bg-secondary py-[10px] px-[40px] rounded-xl text-white transition-all duration-300 ease-in-out cursor-pointer shadow-md;
   }
   .secondary-btn:hover {
-    @apply bg-primary;
+    @apply bg-primary shadow-lg -translate-y-0.5;
   }
   .tertiary-btn {
-    @apply bg-tertiary py-[10px] px-[80px] rounded-[2px]  font-[700] text-white transition-all duration-300 ease-in-out cursor-pointer;
+    @apply bg-tertiary py-[10px] px-[80px] rounded-xl font-[700] text-white transition-all duration-300 ease-in-out cursor-pointer shadow-md;
   }
   .container
   {
-      @apply container mx-auto max-w-[1920px];
+      @apply w-full max-w-[1728px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .site-shell {
+    @apply w-full max-w-[1728px] mx-auto px-4 sm:px-6 lg:px-8;
   }
   .viewdetails-btn{
-    @apply bg-[#002366] text-white text-[10px]  md:text-[15px] py-[6px] px-[12px] md:py-[12px] md:px-[25px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer;
+    @apply bg-primary text-white text-[10px] md:text-[15px] py-[6px] px-[12px] md:py-[12px] md:px-[25px] rounded-xl transition-all duration-300 ease-in-out cursor-pointer shadow-md;
 
   }
    .viewdetails-btn:hover{
-    @apply bg-[003332] shadow-lg scale-105 brightness-110;
+    @apply bg-[#1a2f29] shadow-xl -translate-y-0.5;
   }
 
   .buynow-btn{
-    @apply bg-[#034C36] text-white text-[10px]  md:text-[15px]  py-[4px] px-[12px] md:py-[12px] md:px-[25px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer;
+    @apply bg-secondary text-white text-[10px] md:text-[15px] py-[4px] px-[12px] md:py-[12px] md:px-[25px] rounded-xl transition-all duration-300 ease-in-out cursor-pointer shadow-md;
   }
   .buynow-btn:hover{
-    @apply bg-[003332] shadow-lg scale-105 brightness-110;
+    @apply bg-[#94632e] shadow-xl -translate-y-0.5;
+  }
+  .premium-panel {
+    @apply rounded-[28px] border border-white/60 bg-white/80 shadow-[0_18px_50px_rgba(48,35,23,0.08)] backdrop-blur;
+  }
+  .section-shell {
+    @apply rounded-[32px] border border-[#e5d7c5] bg-gradient-to-br from-[#fffaf4] via-[#f8f0e6] to-[#f1e6d9] shadow-[0_20px_60px_rgba(66,44,24,0.08)];
   }
 
 }
@@ -96,37 +105,37 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #f7f1e8;
+  --foreground: #21312a;
+  --card: #fffaf4;
+  --card-foreground: #21312a;
+  --popover: #fffaf4;
+  --popover-foreground: #21312a;
+  --primary: #234038;
+  --primary-foreground: #fffaf3;
+  --secondary: #eadcc8;
+  --secondary-foreground: #5c4531;
+  --muted: #f0e6d9;
+  --muted-foreground: #71614f;
+  --accent: #d6b07a;
+  --accent-foreground: #2f2419;
+  --destructive: #c85d4b;
+  --border: #dfd1bf;
+  --input: #eadfce;
+  --ring: #b47b39;
+  --chart-1: #234038;
+  --chart-2: #b47b39;
+  --chart-3: #7d5a43;
+  --chart-4: #698678;
+  --chart-5: #d6b07a;
+  --sidebar: #21342d;
+  --sidebar-foreground: #f8f1e7;
+  --sidebar-primary: #b47b39;
+  --sidebar-primary-foreground: #1f1812;
+  --sidebar-accent: #2f453d;
+  --sidebar-accent-foreground: #f8f1e7;
+  --sidebar-border: #3d564d;
+  --sidebar-ring: #d6b07a;
 }
 
 .dark {
@@ -167,7 +176,27 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-background text-foreground;
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    background-image:
+      radial-gradient(circle at top left, rgba(180, 123, 57, 0.08), transparent 24%),
+      radial-gradient(circle at bottom right, rgba(35, 64, 56, 0.08), transparent 26%),
+      linear-gradient(180deg, #fcf8f3 0%, #f7f1e8 100%);
+    min-height: 100vh;
+  }
+  input, textarea, select, button {
+    font: inherit;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  ::selection {
+    background: rgba(180, 123, 57, 0.22);
+    color: #1f2a24;
   }
 }

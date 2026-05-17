@@ -1,6 +1,7 @@
 // src/components/Admin/TopCategories/AdminTopCategories.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AdminPage, { AdminSection } from "../../components/Admin/AdminPage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
@@ -20,7 +21,7 @@ const AdminTopCategories = () => {
   // ✅ Fetch categories
   const fetchCategories = async () => {
     try {
-      const { data } = await axios.get(`${BACKEND_URL}/api/topcategories`);
+      const { data } = await axios.get(`${BACKEND_URL}/api/topcategories/config`);
       setCategories(Array.isArray(data) ? data : data.data || []);
     } catch (err) {
       console.error("Error fetching categories:", err);
@@ -51,7 +52,7 @@ const AdminTopCategories = () => {
       ...updated[index],
       title: selected.title,
       price: selected.price,
-      chairimage: selected.images?.[0] || "", // ✅ normalized way
+      chairimage: selected.image || "",
       image: null,
       product: selected._id,
       productSlug: selected.slug,
@@ -146,7 +147,7 @@ const AdminTopCategories = () => {
       category.chairs.map((c) => ({
         title: c.title,
         price: c.price,
-        chairimage: c.chairimage || c.product?.images?.[0] || "", // ✅ normalized
+        chairimage: c.chairimage || c.product?.image || "",
         image: null,
         product: c.product?._id || c.product || "",
         productSlug: c.productSlug || c.product?.slug || "",
@@ -157,7 +158,7 @@ const AdminTopCategories = () => {
 
   // ✅ Image helper
   const getImageUrl = (path) => {
-    if (!path) return `${BACKEND_URL}/uploads/Default/lightimage.png`;
+    if (!path) return `${BACKEND_URL}/uploads/default/lightimage.png`;
     if (path.startsWith("http")) return path;
     return `${BACKEND_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
 
@@ -165,11 +166,14 @@ const AdminTopCategories = () => {
   };
 
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold mb-4">Manage Top Categories</h1>
+    <AdminPage
+      title="Top categories management"
+      description="Configure featured category groups for the homepage while preserving the existing top-category CRUD flow."
+      stats={[{ label: "Top category groups", value: categories.length, hint: "homepage showcase" }]}
+    >
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="bg-white shadow rounded p-4 mb-6">
+      <AdminSection title={editingId ? "Edit top category group" : "Create top category group"} description="This keeps the same linked-product structure and optional image override behavior.">
+      <form onSubmit={handleSubmit} className="rounded-[24px] bg-white/80 p-4 shadow-sm mb-6">
         <h2 className="text-lg font-semibold mb-2">
           {editingId ? "✏️ Edit Category" : "➕ Create New Category"}
         </h2>
@@ -254,54 +258,61 @@ const AdminTopCategories = () => {
           )}
         </div>
       </form>
+      </AdminSection>
 
-      {/* Existing Categories */}
-      <h2 className="text-lg font-semibold mb-2">Existing Categories</h2>
+      <AdminSection title="Existing top category groups" description="Each group below stays wired to the current homepage data model.">
       {categories.map((category) => (
-        <div key={category._id} className="border p-4 rounded mb-3 bg-gray-50">
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="font-bold">{category.title}</h3>
+        <div key={category._id} className="premium-panel mb-4 overflow-hidden p-5">
+          <div className="mb-5 flex flex-col gap-3 border-b border-[#eadcca] pb-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h3 className="text-2xl font-bold text-primary">{category.title}</h3>
+              <p className="mt-1 text-sm text-[#6d5f4b]">{category.chairs?.length || 0} items in this group</p>
+            </div>
             <div className="flex gap-2">
               <button
                 onClick={() => handleEdit(category)}
-                className="px-3 py-1 bg-green-600 text-white rounded"
+                className="rounded-2xl bg-[#149c43] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#118539]"
               >
                 Edit
               </button>
               <button
                 onClick={() => handleDelete(category._id)}
-                className="px-3 py-1 bg-red-600 text-white rounded"
+                className="rounded-2xl bg-[#c5534b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#af443d]"
               >
                 Delete
               </button>
             </div>
           </div>
 
-          {/* Chairs */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {category.chairs?.map((chair, i) => (
-              <div key={i} className="border rounded p-2 text-center">
-                <img
-                  src={getImageUrl(chair.chairimage)}
-                  alt={chair.title}
-                  className="w-24 h-24 object-cover mx-auto"
-                />
-                <p className="font-semibold">{chair.title}</p>
-                <p className="text-sm text-gray-600">Rs.{chair.price}</p>
-                {chair.product && (
-                  <p className="text-xs text-blue-600">
-                    Product ID: {chair.product?._id || chair.product}
-                  </p>
-                )}
-                {chair.productSlug && (
-                  <p className="text-xs text-gray-500">Slug: {chair.productSlug}</p>
-                )}
+              <div key={i} className="flex min-h-[300px] flex-col rounded-[24px] border border-[#eadcca] bg-[linear-gradient(180deg,#fffdfa_0%,#f6ecdf_100%)] p-4 text-center shadow-[0_16px_35px_rgba(57,39,20,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_45px_rgba(57,39,20,0.10)]">
+                <div className="flex min-h-[132px] items-center justify-center rounded-[20px] bg-white/80 p-4">
+                  <img
+                    src={getImageUrl(chair.chairimage)}
+                    alt={chair.title}
+                    className="h-28 w-full object-contain"
+                  />
+                </div>
+                <div className="mt-4 flex flex-1 flex-col">
+                  <p className="line-clamp-2 text-lg font-semibold text-primary">{chair.title}</p>
+                  <p className="mt-2 text-base font-medium text-[#7a6249]">Rs.{chair.price}</p>
+                  {chair.product && (
+                    <p className="mt-3 break-all text-xs font-medium text-[#356ad8]">
+                      Product ID: {chair.product?._id || chair.product}
+                    </p>
+                  )}
+                  {chair.productSlug && (
+                    <p className="mt-1 break-all text-xs text-[#7b6d5d]">Slug: {chair.productSlug}</p>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </div>
       ))}
-    </div>
+      </AdminSection>
+    </AdminPage>
   );
 };
 

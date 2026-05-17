@@ -25,8 +25,8 @@ export function AdminSidebar() {
 
   const getNavCls = (active) =>
     active
-      ? "bg-blue-800/40 text-white font-medium border-r-2 border-blue-400"
-      : "hover:bg-blue-700/30 hover:text-[#001f3f] text-gray-300";
+      ? "bg-[linear-gradient(90deg,rgba(180,123,57,0.26),rgba(180,123,57,0.08))] text-white font-medium border-r-2 border-[#d6b07a] shadow-sm"
+      : "hover:bg-white/8 hover:text-white text-[#d9d1c5]";
 
   const menuItems = [
     {
@@ -108,6 +108,7 @@ export function AdminSidebar() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
+    localStorage.removeItem("role");
     navigate("/login");
   };
 
@@ -115,7 +116,7 @@ export function AdminSidebar() {
     <div className="flex relative min-h-screen">
       {/* Mobile Burger */}
       <button
-        className="p-2 md:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white rounded"
+        className="p-2 md:hidden fixed top-4 left-4 z-50 bg-primary text-white rounded-xl shadow-lg"
         onClick={() => setIsOpen(!isOpen)}
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -131,14 +132,14 @@ export function AdminSidebar() {
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full w-56 md:w-72 bg-[#1e293b] shadow-lg transform transition-transform duration-300 z-40
+        className={`fixed top-0 left-0 h-full w-56 md:w-72 bg-[linear-gradient(180deg,#1e312a_0%,#233a32_55%,#5f4732_100%)] shadow-xl transform transition-transform duration-300 z-40
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
           md:translate-x-0 flex flex-col`}
       >
         {/* Header (fixed) */}
-        <SidebarHeader className="border-b border-white/20 p-4 sticky top-0 z-10 bg-[#1e293b]">
+        <SidebarHeader className="border-b border-white/10 p-4 sticky top-0 z-10 bg-[rgba(19,31,27,0.55)] backdrop-blur">
           <h2 className="text-2xl font-bold text-white">Hekto Furniture</h2>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-[#e0cfb4]">
             {role === "admin" ? "Admin Portal" : "Seller Portal"}
           </p>
         </SidebarHeader>
@@ -148,7 +149,7 @@ export function AdminSidebar() {
           <SidebarContent className="px-2 py-4">
             {menuItems.map((group, groupIndex) => (
               <SidebarGroup key={groupIndex} className="mb-6">
-                <SidebarGroupLabel className="text-xs font-semibold uppercase mb-2 text-gray-400">
+                <SidebarGroupLabel className="text-xs font-semibold uppercase mb-2 text-[#e0cfb4]">
                   {group.title}
                 </SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -165,7 +166,7 @@ export function AdminSidebar() {
                             {item.badge && (
                               <Badge
                                 variant="secondary"
-                                className="ml-auto text-xs bg-blue-600 text-white"
+                                className="ml-auto text-xs bg-[#b47b39] text-[#1f1812]"
                               >
                                 {item.badge}
                               </Badge>
@@ -182,7 +183,7 @@ export function AdminSidebar() {
         </div>
 
         {/* Logout (fixed) */}
-        <div className="p-4 border-t border-white/20 sticky bottom-0 bg-[#1e293b] z-10">
+        <div className="p-4 border-t border-white/10 sticky bottom-0 bg-[rgba(19,31,27,0.55)] backdrop-blur z-10">
           <button
             onClick={handleLogout}
             className="w-full flex items-center space-x-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/20 rounded-md"

@@ -5,6 +5,7 @@ import ProductCard from "../../../components/product/ProductCard";
 import showcase01 from "../../../assets/images/Home/showcase01.png";
 import showcase02 from "../../../assets/images/Home/showcase02.png";
 import { Link } from "react-router-dom";
+import HomeSectionSkeleton from "../../../components/home/HomeSectionSkeleton";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -13,6 +14,8 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
 function TrendingProducts() {
   const [trendingData, setTrendingData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [hasFetchError, setHasFetchError] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
 
@@ -22,8 +25,12 @@ function TrendingProducts() {
       try {
         const { data } = await axios.get(`${BACKEND_URL}/api/trendingproducts`);
         setTrendingData(Array.isArray(data) ? data : []);
+        setHasFetchError(false);
       } catch (err) {
         console.error("Error fetching trending products:", err);
+        setHasFetchError(true);
+      } finally {
+        setLoading(false);
       }
     };
     fetchTrending();
@@ -63,7 +70,9 @@ function TrendingProducts() {
     ),
   };
 
-  if (!trendingData.length) return null;
+  if (loading || hasFetchError || !trendingData.length) {
+    return <HomeSectionSkeleton title="Trending Products" cards={4} showPromo />;
+  }
 
   return (
     <div className="container mx-auto px-4 md:px-10">
@@ -83,7 +92,7 @@ function TrendingProducts() {
               </h2>
 
               {/* Products Grid inside each slide */}
-              <div className="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
                 {category.products.map((product, i) => (
                   <ProductCard
                     key={product._id || i}
@@ -103,12 +112,12 @@ function TrendingProducts() {
       </div>
 
       {/* ✅ Promo Sections */}
-      <div className="flex md:flex-row flex-col justify-center gap-6 md:gap-4 mb-12 mt-14">
-        <div className="bg-[#EBECFD] p-6 rounded-lg w-full lg:w-1/3 flex flex-col justify-between items-start">
-          <h2 className="text-[24px] font-bold text-[#03045E]">
+      <div className="mt-14 mb-12 flex flex-col justify-center gap-6 md:flex-row md:gap-4">
+        <div className="premium-panel w-full p-6 lg:w-1/3 flex flex-col justify-between items-start">
+          <h2 className="text-[24px] font-bold text-primary">
             23% off on all products
           </h2>
-          <Link to="/product" className="text-pink-600 mt-2 font-semibold">
+          <Link to="/product" className="mt-2 font-semibold text-[#b47b39]">
             Shop Now
           </Link>
           <img
@@ -118,22 +127,22 @@ function TrendingProducts() {
           />
         </div>
 
-        <div className="bg-[#EBECFD] p-6 rounded-lg w-full lg:w-1/3 flex flex-col justify-between items-start">
-          <h2 className="text-[24px] font-bold text-[#03045E]">
+        <div className="premium-panel w-full p-6 lg:w-1/3 flex flex-col justify-between items-start">
+          <h2 className="text-[24px] font-bold text-primary">
             23% off on all products
           </h2>
-          <Link to="/product" className="text-pink-600 font-semibold">
+          <Link to="/product" className="font-semibold text-[#b47b39]">
             View Collection
           </Link>
           <img src={showcase02} alt="promo" className="mt-6 object-contain" />
         </div>
 
 
-         <div className="bg-[#EBECFD] p-6 rounded-lg w-full lg:w-1/3 flex flex-col justify-between items-start">
-          <h2 className="text-[24px] font-bold text-[#03045E]">
+         <div className="premium-panel w-full p-6 lg:w-1/3 flex flex-col justify-between items-start">
+          <h2 className="text-[24px] font-bold text-primary">
             23% off on all products
           </h2>
-          <Link to="/product" className="text-pink-600 font-semibold">
+          <Link to="/product" className="font-semibold text-[#b47b39]">
             View Collection
           </Link>
           <img src={showcase02} alt="promo" className="mt-6 object-contain" />

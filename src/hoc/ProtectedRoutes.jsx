@@ -4,7 +4,9 @@ import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role"); // we saved role after login
+  const storedUser = localStorage.getItem("user");
+  const parsedUser = storedUser ? JSON.parse(storedUser) : null;
+  const role = localStorage.getItem("role") || parsedUser?.role || null;
 
   if (!token) {
     alert("You need to login first!");

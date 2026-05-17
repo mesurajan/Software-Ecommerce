@@ -10,10 +10,9 @@ import {
 } from "../../Apps/Reducers/cartSlice";
 import { FaRegHeart } from "react-icons/fa";
 import EmptyCartImg from "../../assets/images/empty-cart.png";
-import AppBreadcrumbs from "../../components/Breadcrumbs";
 import {Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import { addToWishlist } from "../../Apps/Reducers/wishlistSlice";
+import PageHero from "../../components/PageHero";
 const Cart = () => {
 
   const { items } = useSelector((state) => state.cart);
@@ -92,30 +91,27 @@ const Cart = () => {
   };
 
   return (
-  <div  className="bg-white container mx-auto text-[#0A174E] mb-10 px-4 md:px-0">
-    <div className="bg-backgroundlite py-4 pt-20">
-        <h1 className="text-3xl font-bold px-4">Your Cart</h1>
-        <AppBreadcrumbs />
-      </div>
-    <section className="p-6  mx-auto">
+  <div className="min-h-screen bg-transparent pb-10 text-[#0A174E]">
+  
+    <section className="site-shell py-12 mt-8">
      
 
       {items.length === 0 ? (
-           <div className="flex flex-col items-center justify-center py-20">
+           <div className="section-shell flex flex-col items-center justify-center px-6 py-20">
           <img
             src={EmptyCartImg}
             alt="Empty Cart"
             className="w-60 h-60 object-contain mb-6"
           />
-          <h2 className="text-2xl font-semibold text-[#0A174E] mb-2">
+          <h2 className="mb-2 text-2xl font-semibold text-primary">
             Your cart is empty
           </h2>
-          <p className="text-gray-500 mb-4 text-center">
+          <p className="mb-6 text-center text-[#6d5f4b]">
             Looks like you haven’t added anything to your cart yet.
           </p>
           <Link
             to="/product"
-            className="px-6 py-3 bg-blue-900 text-white rounded hover:bg-blue-800 transition"
+            className="rounded-2xl bg-primary px-6 py-3 text-white transition hover:bg-[#1d322b]"
           >
             Go Shopping
           </Link>
@@ -123,17 +119,17 @@ const Cart = () => {
       ) : (
         <>
           {/* CART ITEMS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 mt-25">
             {items.map((item) => (
               <div
                 key={item.id}
-                className="relative bg-white shadow hover:shadow-lg transition p-4"
+                className="premium-panel relative p-4 transition hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(60,40,20,0.10)]"
               >
                 {/* Remove */}
                 <div className="absolute top-3 right-3 flex gap-2">
                    <button
                           onClick={() => handleWishlist(item)}
-                           className="p-2 bg-white rounded-full shadow hover:bg-pink-100"
+                           className="rounded-full bg-white p-2 shadow hover:bg-[#f7dfe8]"
                          >
                            <FaRegHeart className="text-pink-500 size-3 md:size-4" />
                          </button> 
@@ -146,7 +142,7 @@ const Cart = () => {
                       handleRemoveFromCart(item.id);
                     }
                   }}
-                  className="p-1 bg-white rounded-full shadow hover:bg-red-100 text-red-500"
+                  className="rounded-full bg-white p-2 shadow text-red-500 hover:bg-red-100"
                 >
                   <BsTrash size={14} />
                 </button>
@@ -154,7 +150,7 @@ const Cart = () => {
 
 
                 {/* Image */}
-                <div className="w-full h-36 flex items-center justify-center mb-3 overflow-hidden">
+                <div className="mb-4 mt-6 flex h-48 w-full items-center justify-center overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#fffdf8_0%,#f2e9dc_100%)] p-4">
                   <img
                     src={item.chairimage}
                     alt={item.title}
@@ -162,20 +158,20 @@ const Cart = () => {
                   />
                 </div>
 
-                <h3 className="text-sm font-semibold line-clamp-2">
+                <h3 className="line-clamp-2 text-base font-semibold text-primary">
                   {item.title}
                 </h3>
 
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="mt-1 text-sm text-[#6d5f4b]">
                   Rs. {item.price}
                 </p>
 
                 {/* Quantity + Price */}
-                <div className="flex items-center justify-between border-t mt-3 pt-3">
-                  <div className="flex items-center gap-2">
+                <div className="mt-4 flex items-center justify-between border-t border-[#eadcca] pt-4">
+                  <div className="flex items-center gap-2 rounded-2xl bg-[#f4ecdf] p-1">
                     <button
                       onClick={() => handleDecrease(item)}
-                      className="p-1 bg-gray-100 hover:bg-gray-200"
+                      className="rounded-xl bg-white p-2 hover:bg-[#ebe0d0]"
                     >
                       <IoMdRemove size={14} />
                     </button>
@@ -186,20 +182,20 @@ const Cart = () => {
 
                     <button
                       onClick={() => handleIncrease(item)}
-                      className="p-1 bg-gray-100 hover:bg-gray-200"
+                      className="rounded-xl bg-white p-2 hover:bg-[#ebe0d0]"
                     >
                       <IoMdAdd size={14} />
                     </button>
                   </div>
 
-                  <span className="text-sm font-semibold">
+                  <span className="text-sm font-semibold text-primary">
                     Rs. {(Number(item.price) * item.quantity).toLocaleString()}
                   </span>
                 </div>
 
                 <button
                   onClick={() => handleBuyNow(item)}
-                  className="mt-3 w-full bg-[#02573d] hover:bg-[#044633] rounded-[6px] text-white py-1.5 text-sm"
+                  className="mt-4 w-full rounded-2xl bg-primary py-3 text-sm font-semibold text-white transition hover:bg-[#1d322b]"
                 >
                   Buy Now
                 </button>
@@ -208,10 +204,10 @@ const Cart = () => {
           </div>
 
           {/* FOOTER */}
-          <div className="mt-8 p-4 bg-white shadow flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-lg font-semibold">
+          <div className="section-shell mt-8 flex flex-col items-center justify-between gap-4 px-5 py-5 sm:flex-row">
+            <p className="text-lg font-semibold text-primary">
               Total:{" "}
-              <span className="text-[#0A174E]">
+              <span className="text-primary">
                 Rs. {totalPrice.toLocaleString()}
               </span>
             </p>
@@ -226,13 +222,13 @@ const Cart = () => {
                     dispatch(clearCart());
                   }
                 }}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-[6px]"
+                className="rounded-2xl bg-[#c5534b] px-4 py-3 text-white transition hover:bg-[#af443d]"
               >
                 Clear Cart
               </button>
               <button
                 onClick={handleCheckout}
-                className="px-4 py-2 bg-[#031d8f] hover:bg-[#0A174E] text-white rounded-[6px]"
+                className="rounded-2xl bg-primary px-5 py-3 text-white transition hover:bg-[#1d322b]"
               >
                 Checkout
               </button>

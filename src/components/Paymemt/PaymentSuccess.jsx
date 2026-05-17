@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import premiumsection from "../../assets/aboutus/hero-furniture.jpg"; // adjust path
+import premiumsection from "../../assets/aboutus/hero-furniture.jpg";
 
 function PaymentSuccess() {
   const navigate = useNavigate();
@@ -30,47 +30,45 @@ function PaymentSuccess() {
   }, []);
 
   return (
-    <div className="container ">
-
-
-<section
-  className="relative min-h-screen flex items-center justify-center py-20 px-4 overflow-hidden"
-  style={{
-    backgroundImage: `url(${premiumsection})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-  }}
->
-  {/* Gradient Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-r from-[#0A174E]/90 via-[#0A174E]/70 to-[#0A174E]t"></div>
-
-  {/* Content */}
-  <div className="relative z-10 bg-white bg-opacity-90 p-10 rounded-3xl shadow-2xl text-center max-w-md w-full">
-    <h1 className="text-5xl font-extrabold text-green-600 mb-4 animate-bounce">
-      🎉 Success!
-    </h1>
-    <p className="text-gray-700 mb-6">
-      Your payment has been successfully processed and your order is confirmed.
-    </p>
-    <div className="flex justify-center gap-4">
-      <button
-        onClick={() => navigate("/")}
-        className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white font-semibold shadow-lg hover:scale-105 transform transition"
+    <div className="site-shell py-10">
+      <section
+        className="relative flex min-h-[80vh] items-center justify-center overflow-hidden rounded-[34px] px-4 py-20"
+        style={{
+          backgroundImage: `url(${premiumsection})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
       >
-        Back to Home
-      </button>
-      <button
-        onClick={() => navigate("/myorders")}
-        className="px-6 py-3 rounded-xl bg-gradient-to-r from-green-500 to-green-700 text-white font-semibold shadow-lg hover:scale-105 transform transition"
-      >
-        View My Orders
-      </button>
-    </div>
-  </div>
-</section>
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(35,64,56,0.93)_0%,rgba(44,74,63,0.82)_48%,rgba(180,123,57,0.76)_100%)]"></div>
 
+        <div className="relative z-10 w-full max-w-xl rounded-[32px] border border-white/20 bg-white/88 p-10 text-center shadow-[0_24px_70px_rgba(37,29,18,0.18)] backdrop-blur">
+          <span className="inline-flex rounded-full border border-[#d7c1a3] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#8a633d]">
+            Order confirmed
+          </span>
+          <h1 className="mt-5 text-5xl font-extrabold text-[#2b7d43]">
+            Success!
+          </h1>
+          <p className="mt-4 mb-8 text-[#5f5244]">
+            Your payment has been successfully processed and your order is confirmed.
+          </p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <button
+              onClick={() => navigate("/")}
+              className="rounded-2xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-[#1d322b]"
+            >
+              Back to Home
+            </button>
+            <button
+              onClick={() => navigate("/myorders")}
+              className="rounded-2xl bg-[#149c43] px-6 py-3 font-semibold text-white transition hover:bg-[#118539]"
+            >
+              View My Orders
+            </button>
+          </div>
         </div>
+      </section>
+    </div>
   );
 }
 

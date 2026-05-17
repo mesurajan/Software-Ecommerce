@@ -6,7 +6,7 @@ import { BsCart } from "react-icons/bs";
 import { FaChevronDown, FaRegUser } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { clearUser } from "../../Apps/Reducers/UserSlice";
 import hetkologo from "../../assets/images/Home/logo.png";
@@ -21,7 +21,7 @@ function Header() {
   const wishlistCount = useSelector((state) => state.wishlist.items.length);
 
   const dispatch = useDispatch();
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
 
 
@@ -30,6 +30,7 @@ function Header() {
     dispatch(clearUser());
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("role");
     setProfileOpen(false);
     navigate("/");
   };
@@ -40,17 +41,17 @@ function Header() {
 
 
   return (
-    <div className="container">
+    <div className="w-full">
       {/* Top Contact Bar */}
       <header className="text-sm fixed top-0 left-0 right-0 z-50 mb-40">
-        <div className="bg-[#0A174E] ">
-          <div className="container flex flex-col gap-2 px-3 py-2 text-white md:flex-row md:justify-between md:items-center">
+        <div className="border-b border-white/10 bg-[linear-gradient(90deg,#20352d_0%,#2d4a3f_60%,#8a633d_100%)] shadow-lg">
+          <div className="site-shell flex flex-col gap-2 py-2 text-white/90 md:flex-row md:items-center md:justify-between">
             {/* Left contact info */}
-            <div className="flex items-center gap-8">
+            <div className="flex flex-wrap items-center gap-4 md:gap-8">
               <div className="flex items-center gap-1 md:gap-4 cursor-pointer ">
                 <CiMail />
                 <a href="mailto:hetkofurniture@gmail.com">
-                  <p>hetkofurniture@gmail.com</p>
+                  <p className="break-all sm:break-normal">hetkofurniture@gmail.com</p>
                 </a>
               </div>
               <div className="flex items-center gap-1">
@@ -148,22 +149,31 @@ function Header() {
 
 
         {/* Main Navigation */}
-        <nav className="container relative flex items-center justify-between px-3 py-2 mx-auto text-black bg-white">
+        <nav className="site-shell relative mt-2 flex items-center justify-between rounded-b-[28px] border border-white/70 bg-[rgba(255,249,242,0.94)] py-3 text-black shadow-[0_14px_40px_rgba(47,35,22,0.10)] backdrop-blur-xl">
           {/* Logo */}
-          <h1 className="text-[25px] font-extrabold ml-0 text-[#0A174E]  flex items-center gap-2">
-            <img src={hetkologo} alt="Hekto logo" className="w-6 h-6" />
-            Hekto
-          </h1>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#234038_0%,#406253_100%)] shadow-md">
+              <img src={hetkologo} alt="Hekto logo" className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="text-[25px] font-extrabold ml-0 text-primary tracking-[0.08em] uppercase">
+                Hekto
+              </h1>
+              <p className="text-[10px] uppercase tracking-[0.35em] text-[#8a633d]">
+                Crafted Living
+              </p>
+            </div>
+          </Link>
 
           {/* Desktop Menu */}
-          <ul className="hidden md:flex gap-8 justify-end items-center flex-1 text-[12px] md:px-45 lg:px-45">
+          <ul className="hidden md:flex gap-6 justify-end items-center flex-1 text-[13px] md:px-10 lg:px-16 xl:px-24">
             <li>
               <NavLink
                 to="/"
                 className={({ isActive }) =>
                   isActive
-                    ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                    : "text-black hover:text-[#0A174E]"
+                    ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                    : "text-[#3f3a34] hover:text-primary"
                 }
                 onClick={(e) => {
                   // If already on home, scroll to top
@@ -181,8 +191,8 @@ function Header() {
                 to="/product"
                 className={({ isActive }) =>
                   isActive
-                    ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                    : "text-black hover:text-[#0A174E]"
+                    ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                    : "text-[#3f3a34] hover:text-primary"
                 }
               >
                 Products
@@ -190,24 +200,11 @@ function Header() {
             </li>
             <li>
               <NavLink
-                to="/Blogs"
-                className={({ isActive }) =>
-                  isActive
-                    ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                    : "text-black hover:text-[#0A174E]"
-                }
-              >
-                Blogs
-              </NavLink>
-            </li>
-
-               <li>
-              <NavLink
                 to="/about"
                 className={({ isActive }) =>
                   isActive
-                    ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                    : "text-black hover:text-[#0A174E]"
+                    ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                    : "text-[#3f3a34] hover:text-primary"
                 }
               >
                 About Us
@@ -220,8 +217,8 @@ function Header() {
                 to="/Contact"
                 className={({ isActive }) =>
                   isActive
-                    ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                    : "text-black hover:text-[#0A174E]"
+                    ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                    : "text-[#3f3a34] hover:text-primary"
                 }
               >
                 Contact
@@ -230,20 +227,20 @@ function Header() {
           </ul>
 
           {/* Search Bar - Desktop */}
-          <div className="items-center justify-end flex-1 hidden max-w-xs gap-0 md:flex">
+          <div className="items-center justify-end flex-1 hidden max-w-xs gap-0 lg:flex">
             <input
               type="text"
-              className="w-full h-8 px-2 border-2 focus:outline-none"
+              className="h-10 w-full rounded-l-xl border border-[#dccdb9] bg-white/85 px-3 focus:outline-none focus:ring-2 focus:ring-[#b47b39]/40"
               placeholder="Search..."
             />
-            <div className="flex items-center justify-center h-8 px-3 cursor-pointer bg-[#0A174E]">
+            <div className="flex h-10 items-center justify-center rounded-r-xl px-4 cursor-pointer bg-primary">
               <CiSearch color="white" size={20} />
             </div>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="text-2xl md:hidden"
+            className="text-2xl lg:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Mobile Menu"
           >
@@ -252,15 +249,15 @@ function Header() {
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="absolute left-0 z-50 w-full p-4 text-black bg-white shadow-md top-full md:hidden">
+            <div className="absolute left-0 z-50 mt-2 w-full rounded-[24px] border border-[#e1d3c0] bg-[#fffaf4] p-5 text-black shadow-xl top-full lg:hidden">
               <ul className="flex flex-col gap-4 text-sm text-center">
                 <li>
                   <NavLink
                     to="/"
                     className={({ isActive }) =>
                       isActive
-                        ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                        : "text-black hover:text-[#0A174E]"
+                        ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                        : "text-[#3f3a34] hover:text-primary"
                     }
                   >
                     Home
@@ -271,8 +268,8 @@ function Header() {
                     to="/product"
                     className={({ isActive }) =>
                       isActive
-                        ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                        : "text-black hover:text-[#0A174E]"
+                        ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                        : "text-[#3f3a34] hover:text-primary"
                     }
                   >
                     Products
@@ -280,24 +277,11 @@ function Header() {
                 </li>
                 <li>
                   <NavLink
-                    to="/Blogs"
-                    className={({ isActive }) =>
-                      isActive
-                        ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                        : "text-black hover:text-[#0A174E]"
-                    }
-                  >
-                    Blogs
-                  </NavLink>
-                </li>
-                
-                <li>
-                  <NavLink
                     to="/about"
                     className={({ isActive }) =>
                       isActive
-                        ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                        : "text-black hover:text-[#0A174E]"
+                        ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                        : "text-[#3f3a34] hover:text-primary"
                     }
                   >
                     About US
@@ -309,8 +293,8 @@ function Header() {
                     to="/Contact"
                     className={({ isActive }) =>
                       isActive
-                        ? "text-[#0A174E] font-semibold border-b-2 border-[#0A174E] pb-1"
-                        : "text-black hover:text-[#0A174E]"
+                        ? "text-primary font-semibold border-b-2 border-secondary pb-1"
+                        : "text-[#3f3a34] hover:text-primary"
                     }
                   >
                     Contact

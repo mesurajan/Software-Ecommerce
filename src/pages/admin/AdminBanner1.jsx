@@ -31,7 +31,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import Header from "@/components/layout/Header";
+import AdminPage from "../../components/Admin/AdminPage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
@@ -70,8 +70,9 @@ function AdminBanner1() {
      HELPERS
   ====================== */
   const getImageUrl = (path) => {
-    if (!path) return `${BACKEND_URL}/uploads/Default/lightimage.png`;
-    return `${BACKEND_URL}${path}`;
+    if (!path) return `${BACKEND_URL}/uploads/default/lightimage.png`;
+    if (path.startsWith("http")) return path;
+    return `${BACKEND_URL}${path.startsWith("/") ? path : `/${path}`}`;
   };
 
   const handleChange = (e) => {
@@ -167,31 +168,14 @@ function AdminBanner1() {
   const displayedBanners = banners.slice(0, itemsPerPage);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 py-0">
-     
-
-      <div className="container mx-auto px-4 ">
-        {/* PAGE HEADER */}
-      <div className="bg-[#1e293b] text-white px-10 py-8">
-        <div className="flex items-start gap-4">
-          {/* Icon */}
-          <div className="p-2 bg-gradient-to-br from-primary to-accent rounded-xl">
-            <ImagePlus className="h-6 w-6 text-primary-foreground" />
-          </div>
-
-          {/* Text */}
-          <div className="flex flex-col">
-            <h1 className="text-3xl font-bold text-white">
-              Banner Management
-            </h1>
-            <p className="text-white/80 mt-1">
-              Create and manage promotional banners
-            </p>
-          </div>
-        </div>
-      </div>
+    <AdminPage
+      title="Banner management"
+      description="Create and manage promotional hero banners while keeping the current backend banner workflow unchanged."
+      stats={[{ icon: ImagePlus, label: "Banner entries", value: banners.length, hint: "hero content" }]}
+    >
+      <div className="container mx-auto px-0">
         {/* FORM */}
-        <Card className="mb-10">
+        <Card className="mb-10 border-0 bg-white/82 shadow-[0_18px_50px_rgba(48,35,23,0.08)]">
           <CardHeader>
             <CardTitle>
               {editingId ? "Edit Banner" : "Create Banner"}
@@ -219,7 +203,7 @@ function AdminBanner1() {
         </Card>
 
         {/* TABLE */}
-        <Card>
+        <Card className="border-0 bg-white/82 shadow-[0_18px_50px_rgba(48,35,23,0.08)]">
           <CardHeader>
             <CardTitle>All Banners</CardTitle>
           </CardHeader>
@@ -281,7 +265,7 @@ function AdminBanner1() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </AdminPage>
   );
 }
 

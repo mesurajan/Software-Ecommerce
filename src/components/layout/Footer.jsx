@@ -6,20 +6,20 @@ import { Link } from "react-router-dom";
 
 function Footer() {
   return ( 
-    <div className='container  bg-[#041768] text-white mt-2'>
+    <footer className='container mt-10 overflow-hidden rounded-t-[36px] border border-[#d9cbb8] bg-[linear-gradient(135deg,#21342d_0%,#2d4a3f_55%,#8a633d_100%)] text-white shadow-[0_-10px_40px_rgba(55,38,24,0.10)]'>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-10 md:py-[85px] px-8 md:px-4 py-20 ">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-10 md:py-[85px] px-8 md:px-6 py-16 ">
         
        <div className='md:px-4 '>
         <header>
-          <h1 className='text-3xl font-bold '>Hekto</h1>
+          <h1 className='text-3xl font-bold tracking-[0.08em] uppercase'>Hekto</h1>
           </header>
         
         <div className='mt-4 space-y-4'>
           <div className='flex items-center'>
-              <input placeholder='Enter Your Email' className='h-10 px-2 border border-[#cfd3e1]  focus:outline-none focus:ring-1 focus:ring-[#0A174E]'></input>
+              <input placeholder='Enter Your Email' className='h-10 px-3 rounded-l-xl border border-white/20 bg-white/95 text-[#21312a] focus:outline-none focus:ring-2 focus:ring-[#d6b07a]'></input>
               <Link to ="signup">
-                <button button className='h-10 px-6 primary-btn hover:bg-primary-btn whitespace-nowrap '>Sign up</button>
+                <button button className='h-10 rounded-r-xl rounded-l-none px-6 secondary-btn whitespace-nowrap'>Sign up</button>
               </Link>
 
           </div>
@@ -69,17 +69,17 @@ function Footer() {
 
       <div className='md:px-10 '>
               <header>
-                <h1 className='text-xl font-bold '>Pages</h1>
+                <h1 className='text-xl font-bold '>Company</h1>
               </header>
                 <div className='mt-4 text-sm'>
                 <nav>
                   <ul >
-                    <li className='py-1'><a href="#">Blog</a></li>
-                    <li className='py-1'><a href="#">Browse the Shop</a></li>
-                    <li className='py-1'><a href="#">Category</a></li>
-                    <li className='py-1'><a href="#"> Pre-Built Pages</a></li> 
-                    <li className='py-1'><a href="#">Visual Composer Elements</a></li>
-                    <li className='py-1'><a href="#">WooCommerce Pages</a></li>
+                    <li className='py-1'><Link to="/about">About Us</Link></li>
+                    <li className='py-1'><Link to="/product">Browse the Shop</Link></li>
+                    <li className='py-1'><Link to="/contact">Contact</Link></li>
+                    <li className='py-1'><Link to="/signup">Create Account</Link></li> 
+                    <li className='py-1'><Link to="/login">Login</Link></li>
+                    <li className='py-1'><Link to="/product">Collections</Link></li>
                   </ul>
                 </nav>
                 </div>
@@ -91,7 +91,7 @@ function Footer() {
 
 
 
-     <div className='flex flex-row justify-center gap-6 py-2 mt-2 bg-mainbackground '>
+     <div className='flex flex-col items-center justify-between gap-4 border-t border-white/10 bg-[rgba(16,24,21,0.25)] px-6 py-4 md:flex-row'>
       <div className='ml-2 text-white'>
         <p>&copy;Hekto -All Right Reserved .</p>
       </div>
@@ -115,7 +115,7 @@ function Footer() {
         </div>
    </div>
     
-</div>
+    </footer>
   )
 }
 

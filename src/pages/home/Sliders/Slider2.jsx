@@ -5,11 +5,13 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import ProductCard from "../../../components/product/ProductCard";
 import axios from "axios";
+import HomeSectionSkeleton from "../../../components/home/HomeSectionSkeleton";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
 function SimpleSlider2() {
   const [sliders, setSliders] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
 
@@ -20,6 +22,8 @@ function SimpleSlider2() {
         setSliders(Array.isArray(data) ? data : data.data || []);
       } catch (err) {
         console.error("Error fetching sliders:", err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchSliders();
@@ -53,8 +57,13 @@ function SimpleSlider2() {
 
   const getImageUrl = (path) => {
     if (!path) return "/placeholder.png";
+    if (path.startsWith("http")) return path;
     return `${BACKEND_URL}/${path.replace(/\\/g, "/")}`;
   };
+
+  if (loading) {
+    return <HomeSectionSkeleton cards={4} />;
+  }
 
   if (!sliders.length) return null;
 
@@ -71,7 +80,7 @@ function SimpleSlider2() {
             )} */}
 
             {/* Grid of Products */}
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
               {slide.chairs.map((chair, idx) => {
                 // ✅ Normalize linked product data
                 const productId =

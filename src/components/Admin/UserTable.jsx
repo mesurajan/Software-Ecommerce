@@ -236,7 +236,7 @@ function UserTable({ title, data, refreshData }) {
                             <Badge variant={getRoleBadgeVariant(u.role)}>{u.role}</Badge>
                           </TableCell>
                           <TableCell className="border-2  w-[85px] sm:w-[85px] md:w-[85px] lg:w-[85px]">
-                            <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center justify-end gap-2 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
                               <Button size="sm" variant="outline" onClick={() => startEdit(u)} className="h-8 gap-1.5 hover:bg-primary hover:text-primary-foreground">
                                 <Pencil className="h-3.5 w-3.5" /> Edit
                               </Button>

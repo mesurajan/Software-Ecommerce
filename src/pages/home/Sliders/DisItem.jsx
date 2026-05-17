@@ -5,11 +5,14 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
+import HomeSectionSkeleton from "../../../components/home/HomeSectionSkeleton";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
 function DisItem() {
   const [groupedItems, setGroupedItems] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [hasFetchError, setHasFetchError] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
 
@@ -28,8 +31,12 @@ function DisItem() {
       }, {});
 
       setGroupedItems(grouped);
+      setHasFetchError(false);
     } catch (err) {
       console.error("Error fetching discount items:", err);
+      setHasFetchError(true);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -49,7 +56,9 @@ function DisItem() {
   };
 
   const categories = Object.keys(groupedItems);
-  if (!categories.length) return null;
+  if (loading || hasFetchError || !categories.length) {
+    return <HomeSectionSkeleton title="Discount Item" tabs={3} cards={1} />;
+  }
 
   return (
     <div className="px-4 mx-auto max-w-7xl md:px-0">
@@ -92,26 +101,26 @@ function DisItem() {
               return (
                 <div
                   key={slide._id}
-                  className="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-20 mb-10"
+                  className="premium-panel mb-10 flex flex-col items-center justify-center gap-8 px-5 py-8 md:flex-row md:gap-16 md:px-10"
                 >
                   {/* Left side */}
                   <div className="leftside">
-                    <h2 className="text-[22px] md:text-[26px] font-bold text-[#0A174E]">
+                    <h2 className="text-[22px] md:text-[30px] font-bold text-primary">
                       {slide.title}
                     </h2>
-                    <h3 className="mt-2 text-[#0A174E] text-[18px] font-medium">
+                    <h3 className="mt-2 text-primary text-[18px] font-medium">
                       {slide.subtitle}
                     </h3>
-                    <p className="mt-3 text-[#0A174E] text-[14px] leading-relaxed max-w-[450px]">
+                    <p className="mt-3 max-w-[450px] text-[14px] leading-relaxed text-[#5f503f]">
                       {slide.description}
                     </p>
 
                     {/* Features */}
                     {featuresArray.length > 0 && (
-                      <div className="grid grid-cols-2 gap-2 mt-4 text-sm text-gray-600">
+                      <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-[#6e5b47] md:grid-cols-2">
                         {featuresArray.map((feature, i) => (
                           <div key={i} className="flex items-center gap-2">
-                            <Check className="w-4 h-4 text-blue-600" />
+                            <Check className="w-4 h-4 text-[#b47b39]" />
                             <span>{feature}</span>
                           </div>
                         ))}
@@ -120,8 +129,8 @@ function DisItem() {
 
                     {/* Button */}
                     <Link
-                      to={`/product`}   // ✅ dynamic link
-                      className="inline-block px-6 py-3 mt-6 text-white transition rounded primary-btn hover:primary-btn"
+                      to={`/product`}
+                      className="primary-btn mt-6 inline-block px-6 py-3"
                     >
                       {slide.buttonText || "Shop Now"}
                     </Link>
@@ -131,9 +140,13 @@ function DisItem() {
                   <div className="rightside">
                     <div className="flex justify-center">
                       <img
-                        src={`${BACKEND_URL}/${slide.chairImage}`}
+                        src={
+                          slide.chairImage?.startsWith("http")
+                            ? slide.chairImage
+                            : `${BACKEND_URL}/${String(slide.chairImage || "").replace(/^\/+/, "")}`
+                        }
                         alt={slide.subtitle}
-                        className="md:w-[400px] md:h-[350px]"
+                        className="h-auto max-w-full object-contain md:h-[350px] md:w-[400px]"
                       />
                     </div>
                   </div>

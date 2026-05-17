@@ -9,7 +9,6 @@ import Product from './pages/products/product';
 import ProductDetails from './pages/products/productDetails';
 import Contact from "./pages/Contact";
 import AboutUs from "./pages/AboutUs";
-import Blogs from "./pages/Blogs";
 import Cart from './pages/products/Cart'; 
 import ProtectedRoute from './hoc/ProtectedRoutes'; 
 import WhishList from './pages/products/WhishList';
@@ -66,8 +65,8 @@ function App() {
           <Route index element={<Home/>} />
           <Route path="product" element={<Product/>}/>
           <Route path="productDetails/:id/:slug" element={<ProductDetails />} />
+          <Route path="productdetails/:id/:slug" element={<ProductDetails />} />
           <Route path="contact" element={<Contact/>}/>
-          <Route path="blogs" element={<Blogs/>}/>
           <Route path="about" element={<AboutUs/>}/>
           <Route path="profile" element={<Profile/>}/>
           <Route path="myorders" element={<Myorders/>}/>
@@ -94,14 +93,14 @@ function App() {
             <Route path="customers" element={<ProtectedRoute><AdminCustomers /></ProtectedRoute>} />
             <Route path="sellers" element={<ProtectedRoute><AdminSellers /></ProtectedRoute>} />
             <Route path="products" element={<AdminProduct />} />
-            <Route path="banners" element={<AdminBanners />} />
-            <Route path="slider" element={<AdminSlider />} />
-            <Route path="latestproduct" element={<AdminLatestProduct />} />
-            <Route path="discountitem" element={<AdminDiscountItem />} />
-            <Route path="topcategories" element={<AdminTopCategories />} />
-            <Route path="categories" element={<AdminCategories />} />
+            <Route path="banners" element={<ProtectedRoute allowedRoles={["admin"]}><AdminBanners /></ProtectedRoute>} />
+            <Route path="slider" element={<ProtectedRoute allowedRoles={["admin"]}><AdminSlider /></ProtectedRoute>} />
+            <Route path="latestproduct" element={<ProtectedRoute allowedRoles={["admin"]}><AdminLatestProduct /></ProtectedRoute>} />
+            <Route path="discountitem" element={<ProtectedRoute allowedRoles={["admin"]}><AdminDiscountItem /></ProtectedRoute>} />
+            <Route path="topcategories" element={<ProtectedRoute allowedRoles={["admin"]}><AdminTopCategories /></ProtectedRoute>} />
+            <Route path="categories" element={<ProtectedRoute allowedRoles={["admin"]}><AdminCategories /></ProtectedRoute>} />
             <Route path="product-details/:id" element={<AdminProductDetails />} />
-            <Route path="trendingproducts" element={<AdminTrendingProduct />} />
+            <Route path="trendingproducts" element={<ProtectedRoute allowedRoles={["admin"]}><AdminTrendingProduct /></ProtectedRoute>} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="contacts" element={<AdminContact/>}/>
             <Route path="complaintsanalytics" element={<ContactAnalysis/>}/>

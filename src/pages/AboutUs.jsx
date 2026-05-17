@@ -1,10 +1,9 @@
 // src/pages/AboutUs.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Leaf, Heart, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, Leaf, Shield, Armchair, Gem } from "lucide-react";
 import { Button } from "../components/ui/button";
-import AppBreadcrumbs from "../components/Breadcrumbs";
-import WhatshopOffers from "./home/utils/WhatshopOffers";
+import PageHero from "../components/PageHero";
 
 // Images
 import heroImage from "../assets/aboutus/hero-furniture.jpg";
@@ -23,58 +22,54 @@ const AboutUs = () => {
   const values = [
     {
       icon: Leaf,
-      title: "Sustainability First",
+      title: "Responsible Materials",
       description:
-        "We partner with eco-conscious manufacturers and use responsibly sourced materials to minimize our environmental footprint.",
+        "We source hardwoods, fabrics, and finishes that feel rich, last longer, and support conscious production choices.",
     },
     {
-      icon: Heart,
-      title: "Crafted with Love",
+      icon: Gem,
+      title: "Premium Curation",
       description:
-        "Every piece in our collection is handpicked by our design team, ensuring quality and aesthetic excellence.",
+        "Every collection is curated to balance statement design, everyday utility, and a refined furniture-shopping experience.",
     },
     {
       icon: Shield,
-      title: "Quality Guaranteed",
+      title: "Built to Endure",
       description:
-        "We stand behind every product with our comprehensive warranty and hassle-free return policy.",
+        "From frame strength to finishing detail, we choose furniture with durability, comfort, and after-sales confidence in mind.",
     },
     {
-      icon: Sparkles,
-      title: "Timeless Design",
+      icon: Armchair,
+      title: "Comfort-Led Styling",
       description:
-        "Our furniture transcends trends, offering pieces that remain beautiful and functional for generations.",
+        "We believe premium interiors should feel as good as they look, with layouts and pieces made for real daily living.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-[#0A174E] container">
-
-      {/* Breadcrumb & Header */}
-      <div className="bg-backgroundlite py-4 pt-20">
-        <h1 className="text-3xl font-bold px-4 text-mainbackground">About Us</h1>
-        <AppBreadcrumbs />
-      </div>
+    <div className="min-h-screen bg-transparent pb-12 text-primary">
+  
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden ">
+      <section className="site-shell">
+        <div className="relative mt-6 flex min-h-[78vh] items-center overflow-hidden rounded-[34px] border border-[#d9c8b4] shadow-[0_24px_70px_rgba(56,40,24,0.10)]">
         <div className="absolute inset-0">
           <img
             src={heroImage}
             alt="HEKTO furniture showroom"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A174E]/90 via-[#0A174E]/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1d312a]/92 via-[#304d42]/74 to-[rgba(33,25,17,0.22)]" />
         </div>
-        <div className="container relative z-10 py-20 text-white px-10">
+        <div className="container relative z-10 px-6 py-20 text-white md:px-10">
           <div className="max-w-2xl ">
-            <span className="inline-block text-secondary font-body text-sm uppercase tracking-[0.3em] mb-4 ">
+            <span className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm uppercase tracking-[0.3em] text-[#e3c08f] ">
               Est. 2025
             </span>
             <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl leading-tight mb-6">
               Crafting Spaces,
               <br />
-              <span className="text-secondary">Creating Stories</span>
+              <span className="text-[#e7c188]">Creating Stories</span>
             </h1>
             <p className="font-body text-lg md:text-xl leading-relaxed max-w-xl">
               At HEKTO, we believe furniture is more than just objects — it's the
@@ -83,15 +78,17 @@ const AboutUs = () => {
             </p>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-[#0A174E]">
+      <section className="site-shell">
+        <div className="mt-10 rounded-[30px] bg-[linear-gradient(135deg,#20352d_0%,#2c4a3f_60%,#8a633d_100%)] py-16 shadow-[0_18px_50px_rgba(52,37,21,0.10)]">
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {stats.map((stat, index) => (
               <div key={stat.label} className="text-center">
-                <div className="font-heading text-4xl md:text-5xl lg:text-6xl text-secondary mb-2">
+                <div className="font-heading text-4xl md:text-5xl lg:text-6xl text-[#e6c08b] mb-2">
                   {stat.number}
                 </div>
                 <div className="text-white/80 font-body text-sm md:text-base uppercase tracking-wider">
@@ -101,17 +98,19 @@ const AboutUs = () => {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
 
         {/* Values Section */}
-      <section className="py-20 md:py-28 bg-background">
+      <section className="site-shell py-20 md:py-24">
+        <div className="section-shell px-4 py-12 md:px-8 md:py-16">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto mb-16 ">
-            <span className="inline-block text-[#0A174E] font-body text-sm uppercase tracking-[0.3em] mb-4">
+            <span className="inline-block text-[#8a633d] font-body text-sm uppercase tracking-[0.3em] mb-4">
               Our Values
             </span>
-            <h2 className="font-heading text-4xl md:text-5xl text-foreground mb-6">
+            <h2 className="font-heading text-4xl md:text-5xl text-primary mb-6">
               What Drives Us Forward
             </h2>
             <p className="text-muted-foreground font-body text-lg">
@@ -119,39 +118,38 @@ const AboutUs = () => {
               woven into everything we do.
             </p>
           </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {values.map((value, index) => (
             <div
               key={value.title}
-              className="group p-8 bg-[#0A174E] rounded-lg shadow-soft
-                        hover:shadow-elevated hover:-translate-y-2 hover:scale-105
-                        transition-all duration-300 ease-in-out"
+              className="group premium-panel p-8 transition-all duration-300 ease-in-out hover:-translate-y-2"
             >
-              <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center  mb-6
-                              group-hover:bg-white/20 transition-all duration-300 ease-in-out">
-                <value.icon className="w-7 h-7 text-white" />
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#234038_0%,#406253_100%)] transition-all duration-300 ease-in-out group-hover:scale-105">
+                <value.icon className="h-7 w-7 text-white" />
               </div>
-              <h3 className="font-heading text-xl text-white mb-3">
+              <h3 className="font-heading mb-3 text-xl text-primary">
                 {value.title}
               </h3>
-              <p className="text-white font-body leading-relaxed text-left tracking-wide">
+              <p className="font-body leading-relaxed text-left tracking-wide text-[#6f5d49]">
                 {value.description}
               </p>
             </div>
           ))}
       </div>
         </div>
+        </div>
       </section>
 
       {/* Story Section */}
-      <section className="py-20 md:py-28 bg-muted/50">
+      <section className="site-shell">
+        <div className="section-shell px-4 py-20 md:px-8 md:py-24">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20">
             <div className="order-2 lg:order-1">
-              <span className="inline-block text-[#0A174E] font-body text-sm uppercase tracking-[0.3em] mb-4">
+              <span className="inline-block text-[#8a633d] font-body text-sm uppercase tracking-[0.3em] mb-4">
                 Our Story
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl text-[#0A174E] mb-6">
+              <h2 className="font-heading text-4xl md:text-5xl text-primary mb-6">
                 From Passion to Purpose
               </h2>
               <div className="space-y-4 text-muted-foreground font-body text-lg leading-relaxed">
@@ -175,10 +173,10 @@ const AboutUs = () => {
                 <img
                   src={craftsmanshipImage}
                   alt="Craftsmanship"
-                  className="w-full h-64 md:h-72 lg:h-80 rounded-lg shadow-elevated object-cover"
+                  className="h-64 w-full rounded-[26px] object-cover shadow-[0_18px_50px_rgba(56,40,24,0.10)] md:h-72 lg:h-80"
                 />
-                <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-secondary/20 rounded-lg -z-10" />
-                <div className="absolute -top-6 -right-6 w-24 h-24 border-2 border-secondary/30 rounded-lg -z-10" />
+                <div className="absolute -bottom-6 -left-6 h-32 w-32 rounded-[24px] bg-[#d7bb93]/40 -z-10" />
+                <div className="absolute -top-6 -right-6 h-24 w-24 rounded-[20px] border-2 border-[#d7bb93]/40 -z-10" />
               </div>
             </div>
           </div>
@@ -195,10 +193,10 @@ const AboutUs = () => {
               </div>
             </div>
             <div>
-              <span className="inline-block text-secondary font-body text-sm uppercase tracking-[0.3em] mb-4">
+              <span className="inline-block text-[#8a633d] font-body text-sm uppercase tracking-[0.3em] mb-4">
                 Our Commitment
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl text-foreground mb-6">
+              <h2 className="font-heading text-4xl md:text-5xl text-primary mb-6">
                 Premium Materials, Conscious Choices
               </h2>
               <div className="space-y-4 text-muted-foreground font-body text-lg leading-relaxed">
@@ -217,13 +215,15 @@ const AboutUs = () => {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
     
 
       {/* CTA Section */}
+      <div className="site-shell">
       <section
-        className="relative py-20 md:py-28 overflow-hidden"
+        className="relative overflow-hidden rounded-[34px] py-20 md:py-28"
         style={{
          backgroundImage: `url(${premiumsection})`,
           backgroundSize: "cover",
@@ -231,10 +231,14 @@ const AboutUs = () => {
         }}
       >
         {/* Dark overlay for contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A174E]/90 via-[#0A174E]/80 to-[#0A174E]/80"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(35,64,56,0.95)_0%,rgba(44,74,63,0.90)_45%,rgba(180,123,57,0.88)_100%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.18),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(28,18,10,0.25),transparent_34%)]"></div>
 
         <div className="container relative z-10 text-center px-4">
-          <h2 className="font-heading text-4xl md:text-5xl text-white mb-6">
+          <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#f1d7b0]">
+            Design support
+          </span>
+          <h2 className="font-heading mt-5 text-4xl md:text-5xl text-white mb-6">
             Ready to Transform Your Space?
           </h2>
           <p className="text-white/80 font-body text-lg md:text-xl mb-10 max-w-2xl mx-auto">
@@ -246,7 +250,7 @@ const AboutUs = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-white text-[#0A174E] hover:bg-white/10 hover:text-white transition-all duration-300"
+                className="border-white bg-white text-primary hover:bg-[#f2dcc0] hover:text-primary transition-all duration-300"
               >
                 Explore Collection
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -257,7 +261,7 @@ const AboutUs = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-white text-[#0A174E] hover:bg-white/10 hover:text-white transition-all duration-300"
+                className="border-white/50 bg-transparent text-white hover:bg-white hover:text-primary transition-all duration-300"
               >
                 Contact Us
               </Button>
@@ -266,6 +270,7 @@ const AboutUs = () => {
 
         </div>
       </section>
+      </div>
     </div>
   );
 };

@@ -5,13 +5,21 @@ import { removeFromWishlist, clearWishlist } from "../../Apps/Reducers/wishlistS
 import { addToCart } from "../../Apps/Reducers/cartSlice";
 import EmptyCartImg from "../../assets/images/empty-cart.png";
 import { Link, useNavigate } from "react-router-dom";
-import AppBreadcrumbs from "../../components/Breadcrumbs";
 import { Trash2, ShoppingCart } from "lucide-react";
 import DreamChair from "../../assets/images/dreams.png";
+import PageHero from "../../components/PageHero";
 
 // ✅ Slugify function (same as ProductCard)
 const slugify = (str) =>
   str?.toString().toLowerCase().trim().replace(/\s+/g, "-").replace(/[^\w-]+/g, "") || "product";
+
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
+
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return `${BACKEND_URL}/uploads/default/lightimage.png`;
+  if (imagePath.startsWith("http")) return imagePath;
+  return `${BACKEND_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+};
 
 export default function WhishList() {
   const { items } = useSelector((state) => state.wishlist);
@@ -38,42 +46,36 @@ export default function WhishList() {
 
   if (items.length === 0) {
     return (
-    <div className="bg-white container mx-auto text-[#0A174E] mb-10 px-4 md:px-0">
-     <div className="bg-backgroundlite py-4 pt-20">
-        <h1 className="text-3xl font-bold px-4">Order List </h1>
-        <AppBreadcrumbs />
-      </div>
-      <div className="flex flex-col items-center justify-center py-20">
+    <div className="min-h-screen bg-transparent pb-10 text-[#0A174E]">
+ 
+      <div className="site-shell">
+      <div className="section-shell mt-8 flex flex-col items-center justify-center px-6 py-20 text-center">
         <img src={EmptyCartImg} alt="Empty Wishlist" className="w-60 h-60 object-contain mb-6" />
-        <h2 className="text-2xl font-semibold text-[#0A174E] mb-2">Your Wishlist is empty</h2>
-        <p className="text-gray-500 mb-4 text-center">
+        <h2 className="mb-2 text-2xl font-semibold text-primary">Your wishlist is empty</h2>
+        <p className="mb-6 text-center text-[#6d5f4b]">
           Looks like you haven’t added anything to your Wishlist yet.
         </p>
         <Link
           to="/product"
-          className="px-6 py-3 bg-blue-900 text-white rounded hover:bg-blue-800 transition"
+          className="rounded-2xl bg-primary px-6 py-3 text-white transition hover:bg-[#1d322b]"
         >
           Go Shopping
         </Link>
       </div>
       </div>
+    </div>
     );
   }
 
   return (
-    <div className="bg-white container text-[#0A174E] mb-15">
-      {/* Header */}
-      <div className="bg-backgroundlite py-4  pt-20">
-        <h1 className="text-3xl font-bold px-4">Your WhishList</h1>
-        <AppBreadcrumbs />
-      </div>
+    <div className="min-h-screen bg-transparent pb-14 text-[#0A174E]">
 
-      <div className="flex flex-col gap-6 px-4 py-6">
+      <div className="site-shell flex flex-col gap-6 py-8 mt-25">
         {/* Clear Wishlist Button */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+        <div className="section-shell flex flex-col gap-5 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">A little list of big dreams. 🌙</h1>
-            <p className="text-gray-500 mt-1">
+            <h1 className="text-2xl font-bold text-primary md:text-3xl">A little list of big dreams.</h1>
+            <p className="mt-1 text-[#6d5f4b]">
               Don’t wait too long… the best pieces won’t stay forever! ⏳
             </p>
           </div>
@@ -87,14 +89,14 @@ export default function WhishList() {
                 dispatch(clearWishlist());
               }
             }}
-            className="viewdetails-btn hidden md:block"
+            className="rounded-2xl bg-[#c5534b] px-5 py-3 font-semibold text-white transition hover:bg-[#af443d] hidden md:block"
           >
             Clear Wishlist
           </button>
         </div>
 
         {/* Wishlist Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 md:px-4 py-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 py-2">
           {items.map((item) => {
             const slug = slugify(item.title);
             const productLink = `/productdetails/${item.id}/${slug}`;
@@ -102,17 +104,16 @@ export default function WhishList() {
             return (
               <div
                 key={item.id}
-                className="relative flex flex-col bg-white rounded shadow-md overflow-hidden h-full border border-gray-200 
-                           transition-all duration-300 ease-in-out transform hover:shadow-xl hover:-translate-y-2"
+                className="premium-panel relative flex h-full flex-col overflow-hidden p-4 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(60,40,20,0.10)]"
               >
                 {/* Top-right icons */}
                 <div className="absolute top-2 right-2 flex gap-2 z-20">
                   <button
                     onClick={() => handleAddToCart(item)}
-                    className="flex items-center justify-center w-6 h-6 md:w-10 md:h-10 rounded-full shadow  bg-white text-[#0A174E] hover:bg-blue-100"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-primary shadow hover:bg-[#e6efe9]"
                     title="Add to Cart"
                   >
-                    <ShoppingCart className="size-3 md:size-4" />
+                    <ShoppingCart className="size-4" />
                   </button>
 
                   <button
@@ -124,20 +125,16 @@ export default function WhishList() {
                         dispatch(removeFromWishlist(item.id));
                       }
                     }}
-                    className="flex items-center justify-center w-6 h-6 md:w-10 md:h-10 rounded-full bg-red-100 text-red-600 hover:bg-red-200"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f8dfdb] text-[#b5524b] hover:bg-[#f3cdc7]"
                   >
-                    <Trash2 className="size-3 md:size-4" />
+                    <Trash2 className="size-4" />
                   </button>
                 </div>
 
                 {/* Image (fixed size) */}
-                <div className="w-[100px] h-[140px] md:w-[200px] md:h-[240px] flex items-center justify-center overflow-hidden rounded-lg bg-white mx-auto mt-4 mb-2">
+                <div className="mx-auto mt-4 mb-4 flex h-[220px] w-full items-center justify-center overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#fffdf8_0%,#f2e9dc_100%)] p-4">
                  <img
-                    src={
-                      item.chairimage?.startsWith("http")
-                        ? item.chairimage
-                        : `${import.meta.env.VITE_BACKEND_URL}/uploads/product/${item.chairimage}`
-                    }
+                    src={getImageUrl(item.chairimage)}
                     alt={item.title}
                     className="max-w-full max-h-full object-contain hover:scale-110 transition-transform duration-300"
                   />
@@ -145,18 +142,18 @@ export default function WhishList() {
                 
 
                 {/* Content */}
-                <div className="flex flex-col items-center text-center px-2 flex-grow">
-                  <h3 className="text-sm md:text-base font-semibold mb-1 line-clamp-2">
+                <div className="flex flex-grow flex-col items-center px-2 text-center">
+                  <h3 className="mb-1 line-clamp-2 text-base font-semibold text-primary md:text-lg">
                     {item.title}
                   </h3>
-                  <p className="text-xs md:text-sm text-gray-600">Rs.{item.price}</p>
+                  <p className="text-sm font-medium text-[#7a6249] md:text-base">Rs.{item.price}</p>
                   {item.description && (
-                    <p className="text-sm text-gray-500 mt-1">{item.description}</p>
+                    <p className="mt-1 text-sm text-[#6d5f4b]">{item.description}</p>
                   )}
                 </div>
 
                 {/* Bottom Buttons */}
-                <div className="mt-3 mb-3 flex gap-2 justify-center">
+                <div className="mt-4 mb-1 flex w-full gap-2 justify-center">
                   <Link to={productLink}>
                     <button className="viewdetails-btn whitespace-nowrap">View Details</button>
                   </Link>
@@ -191,20 +188,20 @@ export default function WhishList() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-12 flex flex-col md:flex-row items-center justify-center text-center px-6 py-10 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg shadow-inner gap-6 md:gap-16">
+        <div className="section-shell mt-10 flex flex-col items-center justify-center gap-6 px-6 py-10 text-center md:flex-row md:gap-16">
           <div className="flex items-center justify-center">
             <img
               src={DreamChair}
               alt="Dream Chair"
-              className="w-45 h-45 md:w-[380px] md:h-[380px]"
+              className="h-45 w-45 md:h-[380px] md:w-[380px]"
             />
           </div>
 
           <div>
-            <h2 className="text-xl md:text-3xl font-bold text-[#0A174E]">
+            <h2 className="text-xl font-bold text-primary md:text-3xl">
               Turning dreams into reality ✨
             </h2>
-            <p className="text-gray-600 mt-2 max-w-lg mb-4 md:mb-8 text-justify">
+            <p className="mt-2 mb-4 max-w-lg text-justify text-[#6d5f4b] md:mb-8">
               Your wishlist is more than just a list — it’s a collection of your style, your
               comfort, and your dreams for the perfect space. Every piece you’ve saved tells a
               story of how you want your home to feel. Don’t let your favorites slip away — bring

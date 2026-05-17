@@ -1,6 +1,7 @@
 // src/components/Admin/Slider/AdminSlider2.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AdminPage, { AdminSection } from "../../components/Admin/AdminPage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
@@ -155,16 +156,20 @@ const AdminSlider2 = () => {
   };
 
   const getImageUrl = (path) => {
-    if (!path) return `${BACKEND_URL}/uploads/Default/lightimage.png`;
+    if (!path) return `${BACKEND_URL}/uploads/default/lightimage.png`;
+    if (path.startsWith("http")) return path;
     return `${BACKEND_URL}/${path.replace(/\\/g, "/")}`;
   };
 
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold mb-4">Manage Sliders</h1>
+    <AdminPage
+      title="Slider management"
+      description="Manage homepage slider cards and linked product imagery without changing the current create, update, and delete logic."
+      stats={[{ label: "Slider groups", value: sliders.length, hint: "homepage carousel" }]}
+    >
 
-      {/* Create / Edit Form */}
-      <form onSubmit={handleSubmit} className="bg-white shadow rounded p-4 mb-6">
+      <AdminSection title={editingId ? "Edit slider" : "Create slider"} description="Choose linked products, override content where needed, and keep image uploads working as before.">
+      <form onSubmit={handleSubmit} className="rounded-[24px] bg-white/80 p-4 shadow-sm mb-6">
         <h2 className="text-lg font-semibold mb-2">
           {editingId ? "Edit Slider" : "Create New Slider"}
         </h2>
@@ -255,11 +260,11 @@ const AdminSlider2 = () => {
           )}
         </div>
       </form>
+      </AdminSection>
 
-      {/* Existing Sliders */}
-      <h2 className="text-lg font-semibold mb-2">Existing Sliders</h2>
+      <AdminSection title="Existing sliders" description="Preview current slider groups and open them for editing or deletion.">
       {sliders.map((slider) => (
-        <div key={slider._id} className="border p-4 rounded mb-3 bg-gray-50">
+        <div key={slider._id} className="premium-panel mb-3 p-4">
           <div className="flex justify-between items-center mb-2">
             <h3 className="font-bold">{slider.title}</h3>
             <div className="flex gap-2">
@@ -301,7 +306,8 @@ const AdminSlider2 = () => {
           </div>
         </div>
       ))}
-    </div>
+      </AdminSection>
+    </AdminPage>
   );
 };
 

@@ -3,16 +3,16 @@ import { cn } from "../../lib/utils"; // use your utils or a classNames function
 
 const CategoryShowcase = ({ categories, selectedCategory, onSelectCategory }) => {
   return (
-    <section className="py-4 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between mb-8">
+    <section className="bg-background py-4">
+      <div className="site-shell">
+        <div className="mb-8 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-display font-bold text-foreground">Shop by Category</h2>
-            <p className="text-muted-foreground mt-1">Browse our wide selection of furniture</p>
+            <h2 className="text-2xl font-display font-bold text-foreground md:text-3xl">Shop by Category</h2>
+            <p className="mt-1 text-sm text-muted-foreground md:text-base">Browse our living, dining, bedroom, and storage collections</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
           {categories.map((category, index) => {
             const Icon = category.icon;
             const isSelected = selectedCategory === category._id;
@@ -22,32 +22,32 @@ const CategoryShowcase = ({ categories, selectedCategory, onSelectCategory }) =>
                 key={category._id}
                 onClick={() => onSelectCategory(category._id)}
                 className={cn(
-                  "group relative p-6 rounded-2xl border-2 transition-all duration-300 hover:shadow-elegant animate-fade-in",
+                  "group relative min-h-[172px] rounded-[26px] border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_35px_rgba(58,39,19,0.08)] animate-fade-in",
                   isSelected
-                    ? "border-primary bg-[#d7dbf0] shadow-elegant"
-                    : "border-border/50 bg-card hover:border-primary/50"
+                    ? "border-[#c9b08b] bg-[linear-gradient(180deg,#fffdf9_0%,#f1e6d8_100%)] shadow-[0_18px_40px_rgba(70,48,28,0.08)]"
+                    : "border-border/60 bg-card/90 hover:border-[#c9b08b]"
                 )}
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 <div className={cn(
-                  "w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300",
+                  "mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-300",
                   isSelected
                     ? "bg-primary text-primary-foreground"
-                    : "bg-muted group-hover:bg-primary/10 group-hover:text-primary"
+                    : "bg-muted text-[#7b664f] group-hover:bg-primary/10 group-hover:text-primary"
                 )}>
                   <Icon className="h-6 w-6" />
                 </div>
 
                 <h3 className={cn(
-                  "font-semibold text-center mb-1 transition-colors",
+                  "mb-1 text-center font-semibold transition-colors",
                   isSelected ? "text-primary" : "text-foreground"
                 )}>
                   {category.name}
                 </h3>
 
-                <p className="text-sm text-muted-foreground text-center">{category.count} items</p>
+                <p className="text-center text-sm text-muted-foreground">{category.count} items</p>
 
-                {isSelected && <div className="absolute top-3 right-3 w-3 h-3 rounded-full bg-primary animate-scale-in" />}
+                {isSelected && <div className="absolute right-4 top-4 h-3 w-3 rounded-full bg-[#8a633d] animate-scale-in" />}
               </button>
             );
           })}

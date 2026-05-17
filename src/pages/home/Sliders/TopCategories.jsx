@@ -4,11 +4,14 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import ProductCard from "../../../components/product/ProductCard";
 import axios from "axios";
+import HomeSectionSkeleton from "../../../components/home/HomeSectionSkeleton";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";;
 
 function TopCategories() {
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [hasFetchError, setHasFetchError] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
 
@@ -17,8 +20,12 @@ function TopCategories() {
       try {
         const { data } = await axios.get(`${BACKEND_URL}/api/topcategories`);
         setCategories(Array.isArray(data) ? data : data.data || []);
+        setHasFetchError(false);
       } catch (err) {
         console.error("Error fetching top categories:", err);
+        setHasFetchError(true);
+      } finally {
+        setLoading(false);
       }
     };
     fetchData();
@@ -52,16 +59,18 @@ function TopCategories() {
 
   // ✅ Fixed: removes trailing "/" from BACKEND_URL and leading "/" from path
   const getImageUrl = (path) => {
-    if (!path) return `${BACKEND_URL}/uploads/Default/lightimage.png`;
+    if (!path) return `${BACKEND_URL}/uploads/default/lightimage.png`;
     if (path.startsWith("http")) return path;
     return `${BACKEND_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
   };
 
-  if (!categories.length) return null;
+  if (loading || hasFetchError || !categories.length) {
+    return <HomeSectionSkeleton title="Top Categories" cards={4} />;
+  }
 
   return (
     <div className="px-4 mx-auto max-w-7xl">
-      <h1 className="text-center text-[35px] font-semibold  text-[#0A174E]">
+      <h1 className="text-center text-[35px] font-semibold  text-primary">
         Top Categories
       </h1>
 
@@ -69,12 +78,12 @@ function TopCategories() {
         {categories.map((category) => (
           <div key={category._id}>
             {/* ✅ Category Header */}
-            <h2 className="text:[8px] font-light text-center mb-6 text-[#0A174E] mt-4">
+            <h2 className="mt-4 mb-6 text-center text-sm font-medium uppercase tracking-[0.28em] text-[#8a633d] md:text-base">
               {category.title}
             </h2>
 
             {/* ✅ Responsive Product Grid */}
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
               {category.chairs.map((chair, idx) => {
                 const productId = chair.product?._id || chair.product || idx;
                 const productSlug =
@@ -86,7 +95,6 @@ function TopCategories() {
                   price: chair.price || chair.product?.price || 0,
                   image: getImageUrl(
                     chair.chairimage ||
-                      chair.product?.images?.[0] ||
                       chair.product?.image
                   ),
                   slug: productSlug,

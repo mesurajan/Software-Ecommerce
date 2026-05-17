@@ -36,6 +36,7 @@ function LoginForm() {
         const userObj = { email: data.user.email, role: data.user.role, name: data.user.name };
         dispatch(setUser(userObj));
         localStorage.setItem('user', JSON.stringify(userObj));
+        localStorage.setItem('role', data.user.role);
 
         // Redirect based on role
         if (data.user.role === "admin") {

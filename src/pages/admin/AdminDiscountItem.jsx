@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AdminPage, { AdminSection } from "../../components/Admin/AdminPage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
@@ -131,15 +132,15 @@ function AdminDiscountItem() {
   };
 
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold mb-4">
-        {editingId ? "Edit Discount Item" : "Add Discount Item"}
-      </h1>
-
-      {/* Form */}
+    <AdminPage
+      title="Discount item management"
+      description="Maintain the homepage discount callout block without changing the existing create, update, and delete behavior."
+      stats={[{ label: "Discount entries", value: discountItems.length, hint: "homepage offers" }]}
+    >
+      <AdminSection title={editingId ? "Edit discount item" : "Add discount item"} description="Use the current discount item endpoint and image upload flow as-is.">
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 p-4 border rounded-md bg-gray-50"
+        className="space-y-4 rounded-[24px] border border-[#e5d5c1] bg-white/75 p-4"
       >
         <input
           type="text"
@@ -202,20 +203,18 @@ function AdminDiscountItem() {
 
         <button
           type="submit"
-          className="px-4 py-2 bg-blue-600 text-white rounded-md"
+          className="rounded-2xl bg-primary px-4 py-2 text-white"
         >
           {editingId ? "Update Item" : "Add Item"}
         </button>
       </form>
+      </AdminSection>
 
-      {/* List */}
-      <h2 className="text-lg font-semibold mt-6 mb-2">
-        Existing Discount Items
-      </h2>
+      <AdminSection title="Existing discount items" description="Everything below keeps the same stored content and actions, with a cleaner presentation.">
 
       <div className="overflow-x-auto">
-        <table className="min-w-full border border-gray-200 bg-white rounded-lg shadow-sm">
-          <thead className="bg-gray-100 text-gray-700 text-sm">
+        <table className="min-w-full rounded-[24px] border border-gray-200 bg-white shadow-sm">
+          <thead className="bg-[#f3eadf] text-sm text-gray-700">
             <tr>
               <th className="px-4 py-2 border">Image</th>
               <th className="px-4 py-2 border">Title</th>
@@ -233,7 +232,7 @@ function AdminDiscountItem() {
                 <td className="px-4 py-2 border text-center">
                   {item.chairImage ? (
                     <img
-                      src={`${BACKEND_URL}/${item.chairImage}`}
+                      src={item.chairImage?.startsWith("http") ? item.chairImage : `${BACKEND_URL}/${item.chairImage}`}
                       alt={item.title}
                       className="w-16 h-16 object-cover rounded-md mx-auto"
                     />
@@ -283,7 +282,8 @@ function AdminDiscountItem() {
           </tbody>
         </table>
       </div>
-    </div>
+      </AdminSection>
+    </AdminPage>
   );
 }
 

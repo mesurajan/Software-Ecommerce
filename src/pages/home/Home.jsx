@@ -1,15 +1,15 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SimpleSlider from "./Sliders/Slider1";
-import SimpleSlider2 from "./Sliders/Slider2";
 import TopCategories from "./Sliders/TopCategories";
 import LatestProduct from "./Sliders/LatestProduct";
 import DiscountItem from "./Sliders/DisItem";
-import LatestBlog from "./Sliders/LatestBlog";
-import { BannerData, BannerData2,TopCategory,latestProducts  } from "../../assets/mockdata"; 
+import { BannerData, TopCategory, latestProducts } from "../../assets/mockdata"; 
 
 import WhatshopOffers from "./utils/WhatshopOffers";
 import UniqueFeatures from "./utils/UniqueFeatures";
 import  TrendingProducts from "./utils/TrendingProducts";
+import HomeCategoryGateway from "../../components/home/HomeCategoryGateway";
+import HomePageSkeleton from "../../components/home/HomePageSkeleton";
 
 
 import BgImage from "../../assets/images/Home/newsLetter.png"; 
@@ -18,24 +18,35 @@ import {Link} from 'react-router-dom'
 
 
 function Home() {
+  const [pageReady, setPageReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPageReady(true), 600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!pageReady) {
+    return <HomePageSkeleton />;
+  }
+
   return (
-   <div className="bg-white">
+   <div className="bg-transparent pb-10">
 
 
     {/* Main slider */}
-     <section className="sliderone ">
+     <section className="sliderone pt-[6.5rem]">
         <SimpleSlider BannerData={BannerData} />
       </section>
 
 
-    {/* 2nd slider */}
-       <section className="sliderone mt-10 md:mt-[40px] lg:mt-[40px]">
-        <SimpleSlider2 BannerData={BannerData2} />
+    {/* Category section */}
+       <section className="mt-10 md:mt-[40px] lg:mt-[40px]">
+        <HomeCategoryGateway />
       </section>
 
 
        {/* Latest Products component */}
-      <section className="mt-18">
+      <section className="mt-18 section-shell px-4 py-10 md:px-8">
         <LatestProduct BannerData={latestProducts} />
       </section>
 
@@ -49,7 +60,7 @@ function Home() {
         <UniqueFeatures />
        </section>
 
-       <section className="mt-18">
+       <section className="mt-18 section-shell px-4 py-10 md:px-8">
         <TrendingProducts/>
        </section>
 
@@ -60,7 +71,7 @@ function Home() {
 
 
       {/* Top categories */}
-       <section className=" sliderone mt-10 md:mt-[40px] lg:mt-[40px]">
+       <section className=" sliderone mt-10 md:mt-[40px] lg:mt-[40px] section-shell px-4 py-10 md:px-8">
         <TopCategories BannerData={TopCategory} />
       </section>
 
@@ -93,14 +104,6 @@ function Home() {
           <img src={BrandPromotion} alt="brandpromotion" className="sm:h-10 md:h-20 sm:px-4 md:px-10"/>
         </div>
       </section>
-
-
-      {/* Latest Blog */}
-      <section>
-          <LatestBlog/>
-      </section>
-      
-
 
 
    </div>

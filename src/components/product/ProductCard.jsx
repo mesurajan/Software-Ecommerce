@@ -12,6 +12,12 @@ const slugify = (str) =>
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return `${BACKEND_URL}/uploads/default/lightimage.png`;
+  if (imagePath.startsWith("http")) return imagePath;
+  return `${BACKEND_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+};
+
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -22,9 +28,7 @@ const ProductCard = ({ product }) => {
     id: product._id || product.id,
     title: product.title || "Untitled Product",
     price: product.price || 0,
-    image: product.image?.startsWith("http")
-      ? product.image
-      : `${BACKEND_URL}${product.image || "/uploads/Default/lightimage.png"}`,
+    image: getImageUrl(product.image),
     slug: product.slug || slugify(product.title),
   };
 
@@ -77,18 +81,18 @@ const handleBuyNow = () => {
 
 
   return (
-    <div className="relative flex flex-col items-center p-4 bg-white shadow rounded border hover:shadow-xl transition">
+    <div className="group premium-panel relative flex flex-col items-center overflow-hidden p-3 md:p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(60,40,20,0.10)]">
       {/* Wishlist + Cart Buttons */}
       <div className="absolute top-2 right-2 flex gap-2">
         <button
           onClick={handleWishlist}
-          className="p-2 bg-white rounded-full shadow hover:bg-pink-100"
+          className="rounded-full bg-white/90 p-2 shadow-md transition hover:bg-[#f4dfdd]"
         >
-          <FaRegHeart className="text-pink-500 size-3 md:size-4" />
+          <FaRegHeart className="text-[#b5615d] size-3 md:size-4" />
         </button>
         <button
           onClick={handleCart}
-          className="p-2 bg-white rounded-full shadow hover:bg-blue-100"
+          className="rounded-full bg-white/90 p-2 shadow-md transition hover:bg-[#dde7e3]"
         >
           <ShoppingCart className="size-3 md:size-4" />
 
@@ -96,26 +100,26 @@ const handleBuyNow = () => {
       </div>
 
       {/* Product Image */}
-      <div className="w-[100px] h-[140px] md:w-[200px] md:h-[240px] flex items-center justify-center overflow-hidden rounded-lg bg-white mb-1">
+      <div className="mb-2 flex h-[150px] w-[100px] items-center justify-center overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#fffdf8_0%,#f2e9dc_100%)] md:h-[240px] md:w-[200px]">
         <img
           src={normalized.image}
           alt={normalized.title}
-          className="max-w-full max-h-full object-contain hover:scale-110 transition-transform duration-300 ease-in-out"
+          className="max-h-full max-w-full object-contain transition-transform duration-500 ease-in-out group-hover:scale-108"
         />
       </div>
 
       {/* Product Info */}
       <div className="mt-2 text-center">
-        <h3 className="text-sm font-semibold">{normalized.title}</h3>
-        <p className="text-xs text-gray-600">Rs.{normalized.price}</p>
+        <h3 className="line-clamp-2 text-sm font-semibold text-primary md:text-base">{normalized.title}</h3>
+        <p className="mt-1 text-xs font-medium text-[#7a6249] md:text-sm">Rs.{normalized.price}</p>
       </div>
 
       {/* Action Buttons */}
-     <div className="mt-4 flex flex-nowrap gap-1">
+     <div className="mt-4 flex w-full flex-nowrap gap-2">
       <Link to={productLink}>
         <button className="viewdetails-btn whitespace-nowrap">View Details</button>
       </Link>
-      <button onClick={handleBuyNow} className="buynow-btn whitespace-nowrap">
+      <button onClick={handleBuyNow} className="buynow-btn whitespace-nowrap border border-[#a87337]/20">
         Buy Now
       </button>
     </div>

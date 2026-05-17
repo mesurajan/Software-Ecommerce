@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import AdminPage, { AdminSection } from "../../components/Admin/AdminPage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
 
@@ -167,11 +168,13 @@ function AdminTrendingProduct() {
   };
 
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold mb-4">Manage Trending Products</h1>
-
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="bg-white shadow rounded p-4 mb-6">
+    <AdminPage
+      title="Trending products management"
+      description="Update trending category groups and individual product cards while preserving the current API payload structure."
+      stats={[{ label: "Trending groups", value: trendingProducts.length, hint: "homepage modules" }]}
+    >
+      <AdminSection title="Configure trending groups" description="Pick products, override content if needed, and keep image uploads aligned with the existing controller.">
+      <form onSubmit={handleSubmit} className="rounded-[24px] bg-white/80 p-4 shadow-sm">
         <h2 className="text-lg font-semibold mb-2">
           {editingDocId ? "✏️ Edit Product in Category" : "➕ Create / Update Trending Category"}
         </h2>
@@ -250,7 +253,7 @@ function AdminTrendingProduct() {
         <div className="flex gap-3">
           <button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            className="rounded-2xl bg-primary px-4 py-2 text-white hover:bg-[#1d322b]"
           >
             {editingDocId ? "💾 Save Changes" : "📂 Create / Update Category"}
           </button>
@@ -265,36 +268,43 @@ function AdminTrendingProduct() {
           )}
         </div>
       </form>
+      </AdminSection>
 
-      {/* Existing Categories */}
-      <h2 className="text-lg font-semibold mb-2">Existing Trending Categories</h2>
+      <AdminSection title="Existing trending groups" description="Each card below reflects the same stored content already used on the homepage.">
       {trendingProducts.map((doc) => (
-        <div key={doc._id} className="border p-4 rounded mb-3 bg-gray-50">
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="font-bold">{doc.category}</h3>
+        <div key={doc._id} className="premium-panel mb-4 overflow-hidden p-5">
+          <div className="mb-5 flex flex-col gap-3 border-b border-[#eadcca] pb-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h3 className="text-2xl font-bold text-primary">{doc.category}</h3>
+              <p className="mt-1 text-sm text-[#6d5f4b]">{doc.products?.length || 0} items in this group</p>
+            </div>
             <button
               onClick={() => handleDeleteCategory(doc.category)}
-              className="px-3 py-1 bg-red-600 text-white rounded"
+              className="rounded-2xl bg-[#c5534b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#af443d]"
             >
               Delete Category
             </button>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {doc.products?.map((p) => (
-              <div key={p._id || p.productId} className="border rounded p-2 text-center">
-                <img
-                  src={getImageUrl(p.chairimage)}
-                  alt={p.title}
-                  className="w-24 h-24 object-cover mx-auto"
-                />
-                <p className="font-semibold">{p.title}</p>
-                <p className="text-sm text-gray-600">Rs.{p.price}</p>
-                {p.productId && <p className="text-xs text-blue-600">Product ID: {p.productId}</p>}
-                {p.slug && <p className="text-xs text-gray-500">Slug: {p.slug}</p>}
+              <div key={p._id || p.productId} className="flex min-h-[320px] flex-col rounded-[24px] border border-[#eadcca] bg-[linear-gradient(180deg,#fffdfa_0%,#f6ecdf_100%)] p-4 text-center shadow-[0_16px_35px_rgba(57,39,20,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_45px_rgba(57,39,20,0.10)]">
+                <div className="flex min-h-[132px] items-center justify-center rounded-[20px] bg-white/80 p-4">
+                  <img
+                    src={getImageUrl(p.chairimage)}
+                    alt={p.title}
+                    className="h-28 w-full object-contain"
+                  />
+                </div>
+                <div className="mt-4 flex flex-1 flex-col">
+                  <p className="line-clamp-2 text-lg font-semibold text-primary">{p.title}</p>
+                  <p className="mt-2 text-base font-medium text-[#7a6249]">Rs.{p.price}</p>
+                  {p.productId && <p className="mt-3 break-all text-xs font-medium text-[#356ad8]">Product ID: {p.productId}</p>}
+                  {p.slug && <p className="mt-1 break-all text-xs text-[#7b6d5d]">Slug: {p.slug}</p>}
+                </div>
                 <button
                   onClick={() => handleEditProduct(doc._id, p)}
-                  className="mt-2 px-3 py-1 bg-green-600 text-white rounded"
+                  className="mt-4 rounded-2xl bg-[#149c43] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#118539]"
                 >
                   Edit
                 </button>
@@ -303,7 +313,8 @@ function AdminTrendingProduct() {
           </div>
         </div>
       ))}
-    </div>
+      </AdminSection>
+    </AdminPage>
   );
 }
 

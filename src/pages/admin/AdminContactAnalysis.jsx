@@ -2,12 +2,14 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { Pie } from "react-chartjs-2";
+import { CheckCircle, Clock3, Mail } from "lucide-react";
 import {
   Chart as ChartJS,
   ArcElement,
   Tooltip,
   Legend,
 } from "chart.js";
+import AdminPage, { AdminSection } from "../../components/Admin/AdminPage";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -57,34 +59,26 @@ function ContactAnalysis() {
   };
 
   return (
-    <div className="container mx-auto px-6 py-8 text-mainbackground">
-      <h1 className="text-3xl font-bold mb-6">Contact Messages Analysis</h1>
-      {loading ? (
-        <p>Loading analysis...</p>
-      ) : (
-        <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div className="bg-backgroundlite p-6 rounded shadow">
-              <h2 className="text-xl font-semibold mb-2">Total Messages</h2>
-              <p className="text-3xl font-bold">{total}</p>
-            </div>
-            <div className="bg-backgroundlite p-6 rounded shadow">
-              <h2 className="text-xl font-semibold mb-2">Resolved Messages</h2>
-              <p className="text-3xl font-bold text-green-500">{resolved}</p>
-            </div>
-            <div className="bg-backgroundlite p-6 rounded shadow">
-              <h2 className="text-xl font-semibold mb-2">Pending Messages</h2>
-              <p className="text-3xl font-bold text-red-500">{pending}</p>
-            </div>
-          </div>
-
-          <div className="bg-backgroundlite p-6 rounded shadow w-full md:w-1/2 mx-auto">
-            <h2 className="text-xl font-semibold mb-4">Message Status Distribution</h2>
+    <AdminPage
+      title="Contact message analysis"
+      description="A quick view of unresolved vs resolved messages so support load is visible from inside the admin workspace."
+      stats={[
+        { icon: Mail, label: "Total messages", value: total, hint: "all time" },
+        { icon: CheckCircle, label: "Resolved", value: resolved, hint: "handled" },
+        { icon: Clock3, label: "Pending", value: pending, hint: "needs response" },
+      ]}
+    >
+      <AdminSection title="Status distribution" description="This chart updates from the live contact records already used in the admin contact manager.">
+        {loading ? (
+          <p className="text-[#6d5f4b]">Loading analysis...</p>
+        ) : (
+          <div className="mx-auto max-w-2xl premium-panel p-6">
+            <h2 className="mb-4 text-xl font-semibold text-primary">Message Status Distribution</h2>
             <Pie data={data} />
           </div>
-        </>
-      )}
-    </div>
+        )}
+      </AdminSection>
+    </AdminPage>
   );
 }
 

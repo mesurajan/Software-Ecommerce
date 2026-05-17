@@ -1,12 +1,21 @@
-// src/pages/ProductDetails.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import AppBreadcrumbs from "../../components/Breadcrumbs";
-import { addToCart } from "../../Apps/Reducers/cartSlice";
 import axios from "axios";
+import { BadgeCheck, RefreshCcw, ShieldCheck, Star, Truck } from "lucide-react";
+
+import { addToCart } from "../../Apps/Reducers/cartSlice";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import PageHero from "../../components/PageHero";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5174";
+
+const getImageUrl = (imagePath) => {
+  if (!imagePath) return `${BACKEND_URL}/uploads/default/lightimage.png`;
+  if (imagePath.startsWith("http")) return imagePath;
+  return `${BACKEND_URL}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`;
+};
 
 function ProductDetails() {
   const { id, slug } = useParams();
@@ -17,27 +26,26 @@ function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState("description");
+  const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
     const fetchProduct = async () => {
       try {
         setLoading(true);
-        const { data } = await axios.get(
-          `${BACKEND_URL}/api/products/${id}/${slug || ""}`
-        );
+        setError("");
+        const { data } = await axios.get(`${BACKEND_URL}/api/products/${id}/${slug || ""}`);
 
-        // Normalize product data
+        const gallery = [data?.image, ...(Array.isArray(data?.images) ? data.images : [])]
+          .filter(Boolean)
+          .map(getImageUrl)
+          .filter((image, index, arr) => arr.indexOf(image) === index);
+
         const normalizedProduct = {
           ...data,
-          image: data?.image
-            ? data.image.startsWith("http")
-              ? data.image
-              : `${BACKEND_URL}${data.image}`
-            : "",
+          image: getImageUrl(data?.image || data?.images?.[0]),
+          gallery: gallery.length ? gallery : [getImageUrl("")],
           videoUrl: data.videoUrl || data.video || "",
-          colors: Array.isArray(data.colors)
-            ? data.colors.join(", ")
-            : data.colors || "",
+          colors: Array.isArray(data.colors) ? data.colors.join(", ") : data.colors || "",
           stock: data.stock ?? 0,
           discount: data.discount ?? 0,
           brand: data.brand || "",
@@ -59,13 +67,12 @@ function ProductDetails() {
         };
 
         setProduct(normalizedProduct);
+        setActiveImage(0);
 
-        // ✅ Handle redirect if slug mismatch
         if (normalizedProduct.slug && normalizedProduct.slug !== slug) {
-          navigate(
-            `/productdetails/${normalizedProduct._id}/${normalizedProduct.slug}`,
-            { replace: true }
-          );
+          navigate(`/productdetails/${normalizedProduct._id}/${normalizedProduct.slug}`, {
+            replace: true,
+          });
         }
       } catch (err) {
         setError("Failed to fetch product");
@@ -76,22 +83,6 @@ function ProductDetails() {
 
     if (id) fetchProduct();
   }, [id, slug, navigate]);
-
-  if (loading) {
-    return (
-      <div className="container py-10">
-        <p>Loading product...</p>
-      </div>
-    );
-  }
-
-  if (error || !product) {
-    return (
-      <div className="container py-10">
-        <h1>{error || "Product not found"}</h1>
-      </div>
-    );
-  }
 
   const handleAddToCart = () => {
     const token = localStorage.getItem("token");
@@ -107,306 +98,303 @@ function ProductDetails() {
         title: product.title,
         price: product.price,
         chairimage: product.image,
+        quantity: 1,
       })
     );
     alert("Product added to cart!");
   };
 
-const handleBuyNow = () => {
-  const token = localStorage.getItem("token");
-  if (!token) {
-    alert("Please login to proceed with purchase!");
-    navigate("/login");
-    return;
+  const handleBuyNow = () => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Please login to proceed with purchase!");
+      navigate("/login");
+      return;
+    }
+
+    navigate("/paymentprocessing", {
+      state: {
+        buyNowItem: {
+          id: product._id,
+          title: product.title,
+          price: product.price,
+          chairimage: product.image,
+          quantity: 1,
+        },
+      },
+    });
+  };
+
+  const isAvailable = product?.stock && product.stock > 0;
+
+  const discountedPrice = useMemo(() => {
+    if (!product?.discount) return null;
+    return (product.price - (product.price * product.discount) / 100).toFixed(2);
+  }, [product]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="site-shell pt-24">
+          <div className="rounded-[30px] border border-white/70 bg-[rgba(255,249,242,0.72)] px-5 py-4 shadow-[0_14px_40px_rgba(47,35,22,0.06)] backdrop-blur">
+            <Skeleton className="h-8 w-52 bg-[#eadfce]" />
+            <Skeleton className="mt-3 h-4 w-72 bg-[#eadfce]" />
+          </div>
+        </div>
+        <div className="site-shell py-8">
+          <div className="section-shell grid gap-8 p-5 md:p-8 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="grid gap-4 md:grid-cols-[100px_1fr]">
+              <div className="flex gap-3 md:flex-col">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <Skeleton key={index} className="h-20 w-20 rounded-2xl bg-[#eadfce]" />
+                ))}
+              </div>
+              <Skeleton className="h-[320px] rounded-[28px] bg-[#f1e5d7] md:h-[520px]" />
+            </div>
+            <div className="space-y-5">
+              <Skeleton className="h-10 w-3/4 bg-[#eadfce]" />
+              <Skeleton className="h-5 w-40 bg-[#eadfce]" />
+              <Skeleton className="h-8 w-48 bg-[#eadfce]" />
+              <Skeleton className="h-28 w-full bg-[#f1e5d7]" />
+              <div className="grid gap-3 md:grid-cols-2">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <Skeleton key={index} className="h-16 rounded-2xl bg-[#eadfce]" />
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <Skeleton className="h-12 flex-1 rounded-2xl bg-[#eadfce]" />
+                <Skeleton className="h-12 flex-1 rounded-2xl bg-[#eadfce]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  // Navigate directly to payment page with Buy Now item in state
-  navigate("/paymentprocessing", {
-    state: {
-      buyNowItem: {
-        id: product._id,
-        title: product.title,
-        price: product.price,
-        chairimage: product.image,
-        quantity: 1, // default quantity 1 for Buy Now
-      },
-    },
-  });
-};
-
-  const isAvailable = product.stock && product.stock > 0;
-
-  const discountedPrice = product.discount
-    ? (product.price - (product.price * product.discount) / 100).toFixed(2)
-    : null;
+  if (error || !product) {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="site-shell pt-28">
+          <div className="section-shell py-20 text-center">
+            <h1 className="text-2xl font-bold text-primary">{error || "Product not found"}</h1>
+            <p className="mt-3 text-[#6d5f4b]">The product could not be loaded right now.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-white container">
-      {/* Header */}
-      <div className="bg-backgroundlite py-4 pt-20">
-        <h1 className="text-3xl font-bold px-4 text-mainbackground">
-          Product Details
-        </h1>
-        <AppBreadcrumbs />
+    <div className="min-h-screen bg-background">
+ 
+
+      <div className="site-shell py-10 mt-28">
+        <div className="section-shell grid gap-8 p-5 md:p-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="grid gap-4 md:grid-cols-[96px_1fr]">
+            <div className="order-2 flex gap-3 md:order-1 md:flex-col">
+              {product.gallery.map((image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  onClick={() => setActiveImage(index)}
+                  className={`overflow-hidden rounded-2xl border bg-white/85 p-1 transition ${activeImage === index ? "border-[#b47b39] shadow-md" : "border-[#e6d7c4]"}`}
+                >
+                  <img src={image} alt={`${product.title} ${index + 1}`} className="h-20 w-20 object-cover" />
+                </button>
+              ))}
+            </div>
+
+            <div className="order-1 overflow-hidden rounded-[30px] border border-[#eadcca] bg-[linear-gradient(180deg,#fffdf8_0%,#f2e8dc_100%)] p-4 shadow-[0_18px_40px_rgba(70,48,28,0.08)] md:order-2">
+              <div className="relative flex min-h-[320px] items-center justify-center rounded-[24px] bg-[radial-gradient(circle_at_top,#fffaf4_0%,#f4ecdf_100%)] p-6 md:min-h-[520px]">
+                <img
+                  src={product.gallery[activeImage] || product.image}
+                  alt={product.title}
+                  className="max-h-[460px] max-w-full object-contain"
+                />
+                {product.discount ? (
+                  <span className="absolute left-4 top-4 rounded-full bg-[#b5615d] px-3 py-1 text-xs font-semibold text-white shadow">
+                    Save {product.discount}%
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full border border-[#dcc7aa] bg-white/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8a633d]">
+                {product.category?.name || "Furniture"}
+              </span>
+              {isAvailable ? (
+                <span className="rounded-full bg-[#e1efe8] px-3 py-1 text-xs font-semibold text-[#2f6c4d]">
+                  In Stock · {product.stock} available
+                </span>
+              ) : (
+                <span className="rounded-full bg-[#f5dfdc] px-3 py-1 text-xs font-semibold text-[#b5615d]">
+                  Sold out
+                </span>
+              )}
+            </div>
+
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-primary md:text-4xl">{product.title}</h2>
+
+            <div className="mt-3 flex items-center gap-3 text-sm text-[#6a5b49]">
+              <div className="flex items-center gap-1 text-[#c49345]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className={`h-4 w-4 ${index < 4 ? "fill-current" : ""}`} />
+                ))}
+              </div>
+              <span>({product.reviews?.length || 0} reviews)</span>
+            </div>
+
+            <div className="mt-5 rounded-[26px] border border-[#eadcca] bg-white/80 p-5 shadow-sm">
+              {discountedPrice ? (
+                <div className="flex flex-wrap items-end gap-3">
+                  <span className="text-lg text-[#8f7f6c] line-through">Rs.{product.price}</span>
+                  <span className="text-3xl font-bold text-primary">Rs.{discountedPrice}</span>
+                  <span className="rounded-full bg-[#edf4ef] px-3 py-1 text-sm font-semibold text-[#2f6c4d]">
+                    {product.discount}% OFF
+                  </span>
+                </div>
+              ) : (
+                <span className="text-3xl font-bold text-primary">Rs.{product.price}</span>
+              )}
+
+              <p className="mt-4 text-base leading-8 text-[#5f5244]">
+                {product.subtitle || "Thoughtfully selected furniture built for comfort, function, and a more refined home atmosphere."}
+              </p>
+            </div>
+
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {[
+                { label: "Brand", value: product.brand || "Hekto Furniture", icon: BadgeCheck },
+                { label: "Material", value: product.material || "Not specified", icon: ShieldCheck },
+                { label: "Warranty", value: product.warranty || "As per product policy", icon: RefreshCcw },
+                { label: "Delivery", value: product.delivery || "Standard delivery available", icon: Truck },
+              ].map((item) => (
+                <div key={item.label} className="premium-panel flex items-start gap-3 p-4">
+                  <item.icon className="mt-1 h-5 w-5 text-[#8a633d]" />
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.16em] text-[#8a633d]">{item.label}</p>
+                    <p className="mt-1 text-sm font-medium text-primary">{item.value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <ul className="mt-6 grid gap-3 text-sm text-[#5f5244] md:grid-cols-2">
+              <li><b>Colors:</b> {product.colors || "N/A"}</li>
+              <li><b>SKU:</b> {product.sku || "N/A"}</li>
+              <li><b>Weight:</b> {product.weight ? `${product.weight} kg` : "N/A"}</li>
+              <li><b>Dimensions:</b> {product.length && product.width && product.height ? `${product.length} x ${product.width} x ${product.height} cm` : "N/A"}</li>
+              <li><b>Created:</b> {product.createdAt ? new Date(product.createdAt).toLocaleDateString() : "N/A"}</li>
+              <li>
+                <b>Video:</b>{" "}
+                {product.videoUrl ? (
+                  <a href={product.videoUrl} target="_blank" rel="noreferrer" className="font-medium text-[#8a633d] underline underline-offset-4">
+                    Watch product video
+                  </a>
+                ) : (
+                  "N/A"
+                )}
+              </li>
+            </ul>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button onClick={handleAddToCart} className="h-12 flex-1 rounded-2xl bg-primary text-white hover:bg-[#1a2f29]">
+                Add to Cart
+              </Button>
+              <Button onClick={handleBuyNow} className="h-12 flex-1 rounded-2xl bg-[#b47b39] text-white hover:bg-[#9a672f]">
+                Buy Now
+              </Button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Product Section */}
-      <div className="w-full max-w-6xl mx-auto grid md:grid-cols-2 gap-6 px-4 py-8 mt-6">
-        {/* Images */}
-        <div className="flex gap-4 hover:scale-110 transition-transform duration-300 ease-in-out">
-          <div className="flex flex-col gap-2 ">
-            {[...Array(3)].map((_, i) => (
-              <img
-                key={i}
-                src={product.image}
-                alt={product.title}
-                className="p-1 border w-20 h-22 object-cover md:w-[120px] md:h-[145px]"
-              />
+      <div className="site-shell pb-12">
+        <div className="section-shell p-5 md:p-8">
+          <div className="flex flex-wrap gap-3 border-b border-[#e5d5c1] pb-4">
+            {["description", "additional", "reviews"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  activeTab === tab
+                    ? "bg-primary text-white shadow"
+                    : "bg-white/70 text-[#6a5a48] hover:bg-white"
+                }`}
+              >
+                {tab === "description"
+                  ? "Description"
+                  : tab === "additional"
+                    ? "Additional Info"
+                    : "Reviews"}
+              </button>
             ))}
           </div>
-          <div className="relative">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="w-[250px] h-[280px] rounded shadow object-cover md:w-[350px] md:h-[450px]"
-            />
-            {product.discount ? (
-              <span className="absolute top-6 right-2 bg-red-600 text-white text-sm font-bold px-2 py-1 rounded">
-                -{product.discount}% OFF
-              </span>
-            ) : null}
-          </div>
-        </div>
 
-        {/* Info */}
-        <div>
-          <h2 className=" text-2xl md:text-3xl font-bold px-5">{product.title}</h2>
-
-         
-          {/* Ratings */}
-          <div className="flex items-center gap-2 mt-2 text-yellow-500 px-5">
-            ⭐⭐⭐⭐☆{" "}
-            <span className="text-sm text-gray-500">
-              ({product.reviews?.length || 0} reviews)
-            </span>
-          </div>
-
-          {/* Availability */}
-          <div className="mt-2 px-5">
-            {isAvailable ? (
-              <span className="inline-block px-3 py-1 text-sm font-medium text-green-700 bg-green-100 rounded-full">
-                ✅ Available ({product.stock} in stock)
-              </span>
-            ) : (
-              <span className="inline-block px-3 py-1 text-sm font-medium text-red-700 bg-red-100 rounded-full">
-                ❌ Sold Out
-              </span>
+          <div className="mt-6 leading-relaxed text-[#5f5244]">
+            {activeTab === "description" && (
+              <div
+                className="prose mt-1 max-w-none text-[#5f5244]"
+                dangerouslySetInnerHTML={{
+                  __html: product.description || "<p>No detailed description available.</p>",
+                }}
+              />
             )}
-          </div>
 
-          {/* Price */}
-          <div className="mt-4 px-5">
-            {discountedPrice ? (
+            {activeTab === "additional" && (
+              <div className="space-y-6 text-justify">
+                <div className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
+                  <div className="premium-panel p-4">
+                    <p><strong>Brand:</strong> {product.brand || "N/A"}</p>
+                    <p><strong>SKU:</strong> {product.sku || "N/A"}</p>
+                    <p><strong>Weight:</strong> {product.weight ? `${product.weight} kg` : "N/A"}</p>
+                    <p><strong>Dimensions:</strong> {product.length && product.width && product.height ? `${product.length} x ${product.width} x ${product.height} cm` : "N/A"}</p>
+                  </div>
+
+                  <div className="premium-panel p-4">
+                    <p><strong>Material:</strong> {product.material || "N/A"}</p>
+                    <p><strong>Warranty:</strong> {product.warranty || "N/A"}</p>
+                    <p><strong>Delivery:</strong> {product.delivery || "N/A"}</p>
+                    <p><strong>Colors:</strong> {product.colors || "N/A"}</p>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="mb-2 text-lg font-semibold text-primary">Brief details</h3>
+                  {product.additionalInfo ? (
+                    <div
+                      className="prose max-w-none text-[#5f5244]"
+                      dangerouslySetInnerHTML={{ __html: product.additionalInfo }}
+                    />
+                  ) : (
+                    <p className="text-sm text-[#6d5f4b]">No additional information provided.</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {activeTab === "reviews" && (
               <div>
-                <span className=" md:text-lg text-gray-500 line-through">
-                  Rs.{product.price}
-                </span>
-                <span className="ml-2 text-2xl font-bold text-blue-900">
-                  Rs.{discountedPrice}
-                </span>
-                <span className="ml-2 text-green-600 font-medium">
-                  ({product.discount}% OFF)
-                </span>
-              </div>
-            ) : (
-              <span className="text-2xl font-bold text-blue-900">
-                Rs.{product.price}
-              </span>
-            )}
-
-             <p className="mt-1 text-gray-600 text-justify">
-            {product.subtitle || "No short description available."}
-          </p>
-
-          </div>
-
-          {/* Extra info */}
-          <ul className="mt-4 text-sm text-gray-700 space-y-1 px-5">
-            <li>
-              <b>Brand:</b> {product.brand || "N/A"}
-            </li>
-            <li>
-              <b>Colors:</b> {product.colors || "N/A"}
-            </li>
-            <li>
-              <b>Material:</b> {product.material || "N/A"}
-            </li>
-            <li>
-              <b>Warranty:</b> {product.warranty || "N/A"}
-            </li>
-           
-            <li>
-              <b>Video:</b>{" "}
-              {product.videoUrl ? (
-                <a
-                  href={product.videoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-blue-600 underline"
-                >
-                  Watch
-                </a>
-              ) : (
-                "N/A"
-              )}
-            </li>
-          </ul>
-
-          {/* Action Buttons */}
-          <div className="flex gap-4 mt-6 px-5">
-            <button
-              onClick={handleAddToCart}
-              className="px-6 py-3 text-white shadow-md primary-btn hover:bg-primary rounded-[6px]"
-            >
-              Add to Cart
-            </button>
-            <button onClick={handleBuyNow} className="buynow-btn">
-              Buy Now
-            </button>
-          </div>
-
-          {/* Category & Share */}
-          <div className="mt-6 text-sm text-gray-600 px-5">
-            {/* <p>
-              Category:{" "}
-              <span className="font-medium">
-                {product.category?.name || "Uncategorized"}
-              </span>
-            </p>
-            <p>
-              Created By: {product.createdBy?.name || "Admin"}
-            </p>
-            <p>
-              Last Updated:{" "}
-              {product.updatedAt
-                ? new Date(product.updatedAt).toLocaleDateString()
-                : "N/A"}
-            </p> */}
-            <p>
-              Share:{" "}
-              <span className="text-blue-600 cursor-pointer">Facebook</span>,{" "}
-              <span className="text-blue-400 cursor-pointer">Twitter</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="container py-12 px-5 md:px-15">
-        <div className="flex gap-6 border-b">
-          {["description", "additional", "reviews"].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`pb-2 font-medium ${
-                activeTab === tab
-                  ? "border-b-2 border-pink-500 text-black"
-                  : "text-gray-500 hover:text-black"
-              }`}
-            >
-              {tab === "description"
-                ? "Description"
-                : tab === "additional"
-                ? "Additional Info"
-                : "Reviews"}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab Content */}
-        <div className="mt-6 leading-relaxed text-gray-600 ">
-          {activeTab === "description" && (
-            <div
-              className="prose max-w-none mt-1 text-gray-600 text-justify" 
-              dangerouslySetInnerHTML={{
-                __html:
-                  product.description ||
-                  "<p>No detailed description available.</p>",
-              }}
-            />
-          )}
-
-          {activeTab === "additional" && (
-            <div className="mt-4 space-y-6 text-gray-600 text-justify">
-              {/* Structured details */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                <div>
-                  <p>
-                    <strong>Brand:</strong> {product.brand || "N/A"}
-                  </p>
-                  <p>
-                    <strong>SKU:</strong> {product.sku || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Weight:</strong>{" "}
-                    {product.weight ? `${product.weight} kg` : "N/A"}
-                  </p>
-                  <p>
-                    <strong>Dimensions:</strong>{" "}
-                    {product.length && product.width && product.height
-                      ? `${product.length} x ${product.width} x ${product.height} cm`
-                      : "N/A"}
-                  </p>
-                </div>
-
-                <div>
-                  <p>
-                    <strong>Material:</strong> {product.material || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Warranty:</strong> {product.warranty || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Delivery:</strong> {product.delivery || "N/A"}
-                  </p>
-                  <p>
-                    <strong>Colors:</strong> {product.colors || "N/A"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <h3 className="text-lg font-semibold mb-2">Brief details</h3>
-                {product.additionalInfo ? (
-                  <div
-                    className="prose max-w-none text-gray-700"
-                    dangerouslySetInnerHTML={{ __html: product.additionalInfo }}
-                  />
+                <p className="font-medium text-primary">Customer Reviews</p>
+                {product.reviews?.length > 0 ? (
+                  <div className="mt-4 space-y-3">
+                    {product.reviews.map((rev, idx) => (
+                      <div key={idx} className="premium-panel p-4">
+                        <p className="font-medium text-primary">{rev.rating}★ rating</p>
+                        <p className="mt-2 text-sm text-[#5f5244]">{rev.comment}</p>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
-                  <p className="text-sm text-gray-600">
-                    No additional information provided.
-                  </p>
+                  <p className="mt-3 text-sm text-[#6d5f4b]">No reviews yet for this product.</p>
                 )}
               </div>
-            </div>
-          )}
-
-          {activeTab === "reviews" && (
-            <div>
-              <p className="font-medium">Customer Reviews</p>
-              {product.reviews?.length > 0 ? (
-                product.reviews.map((rev, idx) => (
-                  <p key={idx} className="text-gray-500 mt-2">
-                    {rev.rating}★ – {rev.comment}
-                  </p>
-                ))
-              ) : (
-                <p className="text-gray-500 mt-2">
-                  No reviews yet for this product.
-                </p>
-              )}
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>
